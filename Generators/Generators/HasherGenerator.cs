@@ -1,6 +1,6 @@
-﻿public class HasherGenerator : Generator
+﻿public sealed class HasherGenerator : Generator
 {
-    public string Generate(Schema schema)
+    public static string Generate(Schema schema)
     {
         string fileSnake = schema.Sealeds[0].Name;
         string fileElement = Names.ClassName(fileSnake);

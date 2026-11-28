@@ -1,6 +1,6 @@
-﻿public class SchemaGenerator : Generator
+﻿public sealed class SchemaGenerator : Generator
 {
-    public string Generate(Schema schema)
+    public static string Generate(Schema schema)
     {
         CodeWriter indexOfCases = new();
         indexOfCases.Indent = 2;

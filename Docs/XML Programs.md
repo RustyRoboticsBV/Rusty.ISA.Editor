@@ -1,10 +1,17 @@
-# AGXP File Format
-The **AGXP** (*ActionGraph XML Program*) file format is used to store the graphs created in the editor. It uses the extension `.agxp` and is based on the XML format. Each file describes a single program graph, containing all of its elements and edges as well as metadata and definitions.
+# XML Program Format
+The *XML ActionGraph Program* file format is one of the supported formats for expressing a graph program. It uses the extension `.agpx`.
+Compared to the [binary format](<Binary Programs.md>), it is less compact but human-readable. This makes it more suitable for debugging and version control.
+The format does NOT increase the size of the compiled game compared to the binary format, as both formats are imported into an identical resource.
+Each file describes a single program graph, containing all of its elements, edges, metadata and definitions.
 
 ## General Rules
-- The element follows the rules outlined in the [schema](Schema.md).
-- The inner text of elements is never used for values. Values are always stored in attributes.
-- XML does not have types. Attribute values are therefore stored as strings:
+- The document must be valid XML.
+- The document must follow the rules outlined in the [schema](Schema.md).
+- The inner text of elements is never used for values - only for child elements. Values are always stored in attributes.
+
+
+## Data Types
+As XML does not have types, attribute values are encoded as strings:
 
 |Type|Examples|
 |-|-|

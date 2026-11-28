@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
-public class Schema
+public sealed class Schema
 {
     /* Public properties. */
     public string Version {get; set; }

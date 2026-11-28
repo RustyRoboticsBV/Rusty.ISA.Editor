@@ -1,6 +1,6 @@
 ﻿public sealed class SealedElementClassGenerator : Generator
 {
-    public string Generate(Schema schema, Sealed @sealed)
+    public static string Generate(Schema schema, Sealed @sealed)
     {
         // Generate script.
         bool needsGodot = false;

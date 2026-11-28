@@ -1,6 +1,6 @@
 ﻿using System;
 
-internal class Types
+public static class Types
 {
     public static string Get(ValueType valueType) => valueType switch
     {

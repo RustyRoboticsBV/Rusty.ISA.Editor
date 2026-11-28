@@ -24,77 +24,54 @@ Directory.CreateDirectory(targetFolder);
 const string elementsFolder = targetFolder + "Elements/";
 
 // Generate base codec class.
-BaseElementClassGenerator @base = new();
-Write(elementsFolder, "Element", @base.Generate(schema));
+Write(elementsFolder, "Element", BaseElementClassGenerator.Generate(schema));
 
 // Generate base classes.
 const string abstractFolder = elementsFolder + "Interfaces/";
-ElementInterfaceGenerator abstractGenerator = new();
 foreach (var @abstract in schema.Abstracts)
 {
-    string code = abstractGenerator.Generate(schema, @abstract);
+    string code = ElementInterfaceGenerator.Generate(schema, @abstract);
     string className = 'I' + Names.ClassName(@abstract.Name);
     Write(abstractFolder, className, code);
 }
 
 // Generate sealed classes.
 const string sealedFolder = elementsFolder + "Sealed/";
-SealedElementClassGenerator sealedGenerator = new();
 foreach (var element in schema.Sealeds)
 {
-    string code = sealedGenerator.Generate(schema, element);
+    string code = SealedElementClassGenerator.Generate(schema, element);
     string className = Names.ClassName(element.Name);
     Write(sealedFolder, className, code);
 }
 
 // Generate schema class.
-SchemaGenerator schemaGenerator = new();
-string schemaCode = schemaGenerator.Generate(schema);
-Write(targetFolder, "Elements", schemaCode);
+Write(targetFolder, "Elements", SchemaGenerator.Generate(schema));
 
 // Generate hasher class.
-HasherGenerator hasherGenerator = new();
-string hasherCode = hasherGenerator.Generate(schema);
-Write(targetFolder, "Hasher", hasherCode);
+Write(targetFolder, "Hasher", HasherGenerator.Generate(schema));
 
 // Generate printer class.
-ElementPrinterGenerator printerGenerator = new();
-string printerCode = printerGenerator.Generate(schema);
-Write(elementsFolder, "ElementPrinter", printerCode);
+Write(elementsFolder, "ElementPrinter", ElementPrinterGenerator.Generate(schema));
 
 // Generate XML parser/serializer.
 const string xmlFolder = targetFolder + "XML/";
-
-XmlSerializerGenerator xmlSerializerGenerator = new();
-string xmlSerializerCode = xmlSerializerGenerator.Generate(schema);
-Write(xmlFolder, "XmlSerializer", xmlSerializerCode);
-
-XmlParserGenerator xmlParserGenerator = new();
-string xmlParserCode = xmlParserGenerator.Generate(schema);
-Write(xmlFolder, "XmlParser", xmlParserCode);
+Write(xmlFolder, "XmlSerializer", XmlSerializerGenerator.Generate(schema));
+Write(xmlFolder, "XmlParser", XmlParserGenerator.Generate(schema));
 
 // Generate binary parser/serializer.
 const string binaryFolder = targetFolder + "Binary/";
-
-BinarySerializerGenerator binarySerializerGenerator = new();
-string binarySerializerCode = binarySerializerGenerator.Generate(schema);
-Write(binaryFolder, "BinarySerializer", binarySerializerCode);
-
-BinaryParserGenerator binaryParserGenerator = new();
-string binaryParserCode = binaryParserGenerator.Generate(schema);
-Write(binaryFolder, "BinaryParser", binaryParserCode);
+Write(binaryFolder, "BinarySerializer", BinarySerializerGenerator.Generate(schema));
+Write(binaryFolder, "BinaryParser", BinaryParserGenerator.Generate(schema));
 
 // Documentation.
 const string docsFolder = projPath + "../Docs/";
-DomDocsGenerator domDocsGenerator = new();
-string domDocs = domDocsGenerator.Generate(schema);
-Write(docsFolder, "Schema", domDocs, "md");
+Write(docsFolder, "Schema", SchemaDocsGenerator.Generate(schema), "md");
+Write(docsFolder, "XML Programs", XmlDocsGenerator.Generate(), "md");
+Write(docsFolder, "Binary Programs", BinaryDocsGenerator.Generate(), "md");
 
 // ImHex pattern.
 const string toolsFolder = projPath + "../Tools/";
-ImHexPatternGenerator imHexPatternGenerator = new();
-string imHexPattern = imHexPatternGenerator.Generate(schema);
-Write(toolsFolder, "agbp", imHexPattern, "hexpat");
+Write(toolsFolder, "agbp", ImHexPatternGenerator.Generate(schema), "hexpat");
 
 // Write to file method.
 static void Write(string folder, string name, string code, string extension = "cs")

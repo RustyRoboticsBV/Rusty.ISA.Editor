@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-public class Attribute
+public sealed class Attribute
 {
     /* Public properties. */
     public string Name { get; set; }

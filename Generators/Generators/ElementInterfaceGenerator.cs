@@ -1,6 +1,6 @@
 ﻿public sealed class ElementInterfaceGenerator : Generator
 {
-    public string Generate(Schema schema, Abstract @abstract)
+    public static string Generate(Schema schema, Abstract @abstract)
     {
         // Generate global attribute properties.
         bool needsGodot = false;

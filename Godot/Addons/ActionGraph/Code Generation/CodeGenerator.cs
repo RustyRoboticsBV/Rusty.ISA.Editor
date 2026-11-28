@@ -228,7 +228,7 @@ internal static class CodeGenerator
         List<Instruction> instructions, Dictionary<Unit, string> labels, ref int handledOutputArgs)
     {
         // Find inspector definition.
-        var currentDefinition = Find<InspectorDefinitionElement>(parentDefinition, current.Definition);
+        var currentDefinition = Find<IInspectorDefinitionElement>(parentDefinition, current.Definition);
         if (currentDefinition == null)
             throw MissingDefinitionError(current, current.Definition);
 

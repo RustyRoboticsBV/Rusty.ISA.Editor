@@ -9,12 +9,12 @@ public static class Magic
 
     public static byte b0 => 0xDF;
     public static byte b1 => 0xD8;
-    public static byte b2 => 0x41;
-    public static byte b3 => 0x47;
-    public static byte b4 => 0x0D;
-    public static byte b5 => 0x0A;
+    public static byte b2 => (byte)'A';
+    public static byte b3 => (byte)'G';
+    public static byte b4 => (byte)'\r';
+    public static byte b5 => (byte)'\n';
     public static byte b6 => 0x1A;
-    public static byte b7 => 0x0A;
+    public static byte b7 => (byte)'\n';
 
     public static string h0 => $"{b0:X2}";
     public static string h1 => $"{b1:X2}";

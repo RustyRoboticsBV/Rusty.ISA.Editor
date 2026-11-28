@@ -1,6 +1,6 @@
-﻿public class ImHexPatternGenerator : Generator
+﻿public sealed class ImHexPatternGenerator : Generator
 {
-    public string Generate(Schema schema)
+    public static string Generate(Schema schema)
     {
         CodeWriter cases = new();
         cases.Indent = 2;

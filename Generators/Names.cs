@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-internal static class Names
+public static class Names
 {
     public static string ClassName(string elementName)
     {

@@ -1,6 +1,6 @@
 ﻿public sealed class BaseElementClassGenerator : Generator
 {
-    public string Generate(Schema schema)
+    public static string Generate(Schema schema)
     {
         // Get ID names.
         string id = schema.GlobalAttributes[0].Name;
