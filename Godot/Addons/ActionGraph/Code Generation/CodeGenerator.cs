@@ -197,176 +197,20 @@ internal static class CodeGenerator
     }
 
     /// <summary>
-    /// Compile a unit's instructions.
+    /// Compile metadata.
     /// </summary>
-    private static void CompileNode(NodeUnit unit, FileElement file, List<Instruction> instructions,
-        Dictionary<Unit, string> labels)
+    private static Metadata CompileMetadata(FileElement file)
     {
-        // Find node definition.
-        NodeElement node = unit.Element;
-        var ndef = Find<NodeDefinitionElement>(file, node.Definition);
-        if (ndef == null)
-            throw MissingDefinitionError(node, node.Definition);
+        Metadata metadata = new();
+        if (file == null)
+            return metadata;
 
-        // Compile contents.
-        int handledOutputArgs = 0;
-        for (int i = 0; i < node.ChildCount; i++)
+        for (int i = 0; i < file.ChildCount; i++)
         {
-            if (node.GetChild(i) is IInspectorElement inspector)
-                CompileInspector(unit, ndef, node, inspector, instructions, labels, ref handledOutputArgs);
+            if (file.GetChild(i) is MetadataElement data)
+                metadata.AddValue(data.ID, data.Value);
         }
-
-        // Ensure a dummy instruction if the node compiled to no instructions.
-        if (instructions.Count == 0)
-            instructions.Add(new DummyInstruction());
-    }
-
-    /// <summary>
-    /// Compile an inspector's instructions.
-    /// </summary>
-    private static void CompileInspector(NodeUnit node, Element parentDefinition, Element parent, IInspectorElement current,
-        List<Instruction> instructions, Dictionary<Unit, string> labels, ref int handledOutputArgs)
-    {
-        // Find inspector definition.
-        var currentDefinition = Find<IInspectorDefinitionElement>(parentDefinition, current.Definition);
-        if (currentDefinition == null)
-            throw MissingDefinitionError(current, current.Definition);
-
-        switch (currentDefinition, current)
-        {
-            case (FormDefinitionElement fdef, FormElement form):
-                CompileForm(node, fdef, form, instructions, labels, ref handledOutputArgs);
-                break;
-            case (OptionDefinitionElement odef, OptionElement option):
-                CompileOption(node, odef, option, instructions, labels, ref handledOutputArgs);
-                break;
-            case (ChoiceDefinitionElement cdef, ChoiceElement choice):
-                CompileChoice(node, cdef, choice, instructions, labels, ref handledOutputArgs);
-                break;
-            case (TupleDefinitionElement tdef, TupleElement tuple):
-                CompileTuple(node, tdef, tuple, instructions, labels, ref handledOutputArgs);
-                break;
-            case (ListDefinitionElement ldef, ListElement list):
-                CompileList(node, ldef, list, instructions, labels, ref handledOutputArgs);
-                break;
-            default:
-                throw FormatError(current, currentDefinition, "invalid inspector / inspector definition pair.");
-        }
-    }
-
-    /// <summary>
-    /// Compile an option.
-    /// </summary>
-    private static void CompileOption(NodeUnit node, OptionDefinitionElement odef, OptionElement option,
-        List<Instruction> instructions, Dictionary<Unit, string> labels, ref int handledOutputArgs)
-    {
-        IInspectorElement child = FindFirst<IInspectorElement>(option);
-        if (!option.Enabled && option.ChildCount > 0)
-            throw FormatError(option, $"option is disabled and may not have any children (it has {option.ChildCount}).");
-
-        if (option.Enabled)
-        {
-            if (option.ChildCount == 0)
-                throw FormatError(option, "option is enabled but has no child inspector.");
-            else if (option.ChildCount > 1)
-                throw FormatError(option, $"option is enabled but has too many children ({option.ChildCount}).");
-            CompileInspector(node, odef, option, child, instructions, labels, ref handledOutputArgs);
-        }
-    }
-
-    /// <summary>
-    /// Compile a choice.
-    /// </summary>
-    private static void CompileChoice(NodeUnit node, ChoiceDefinitionElement cdef, ChoiceElement choice,
-        List<Instruction> instructions, Dictionary<Unit, string> labels, ref int handledOutputArgs)
-    {
-        IInspectorElement child = Find<IInspectorElement>(choice, choice.Selected);
-        if (child == null)
-            throw FormatError(choice, $"cannot find selected inspector '{choice.Selected}'");
-        CompileInspector(node, cdef, choice, child, instructions, labels, ref handledOutputArgs);
-    }
-
-    /// <summary>
-    /// Compile a tuple.
-    /// </summary>
-    private static void CompileTuple(NodeUnit node, TupleDefinitionElement tdef, TupleElement tuple,
-        List<Instruction> instructions, Dictionary<Unit, string> labels, ref int handledOutputArgs)
-    {
-        if (tdef.ChildCount != tuple.ChildCount)
-            throw ChildCountError(tuple, tdef);
-
-        for (int i = 0; i < tuple.ChildCount; i++)
-        {
-            if (tuple.GetChild(i) is IInspectorElement child)
-                CompileInspector(node, tdef, tuple, child, instructions, labels, ref handledOutputArgs);
-        }
-    }
-
-    /// <summary>
-    /// Compile a list.
-    /// </summary>
-    private static void CompileList(NodeUnit node, ListDefinitionElement ldef, ListElement list,
-        List<Instruction> instructions, Dictionary<Unit, string> labels, ref int handledOutputArgs)
-    {
-        for (int i = 0; i < list.ChildCount; i++)
-        {
-            if (list.GetChild(i) is IInspectorElement child)
-                CompileInspector(node, ldef, list, child, instructions, labels, ref handledOutputArgs);
-        }
-    }
-
-    /// <summary>
-    /// Compile a form.
-    /// </summary>
-    private static void CompileForm(NodeUnit node, FormDefinitionElement fdef, FormElement form,
-        List<Instruction> instructions, Dictionary<Unit, string> labels, ref int handledOutputArgs)
-    {
-        if (fdef.ChildCount != form.ChildCount)
-            throw ChildCountError(form, fdef);
-
-        // Compile arguments.
-        List<InstructionArgument> arguments = new();
-        for (int i = 0; i < form.ChildCount; i++)
-        {
-            // Field argument.
-            if (form.GetChild(i) is FieldElement field)
-            {
-                // Get unlocalized value.
-                string unlocalized = field.Value;
-
-                // Find localized values.
-                Dictionary<string, string> localized = new();
-                for (int j = 0; j < field.ChildCount; j++)
-                {
-                    if (field.GetChild(j) is LocalizedValueElement loc)
-                        localized.Add(loc.Language, loc.Value);
-                }
-
-                // Add argument.
-                InstructionArgument argument = new(unlocalized, localized);
-                arguments.Add(argument);
-            }
-
-            // Port argument.
-            else if (form.GetChild(i) is PortElement port)
-            {
-                // Find parameter target unit.
-                int outputPort = node.OutputData.HideDefaultOutput ? handledOutputArgs : handledOutputArgs + 1;
-                Unit to = node.To[outputPort];
-                handledOutputArgs++;
-
-                // Get argument value.
-                string value = labels[to];
-
-                // Add argument.
-                InstructionArgument argument = new(value);
-                arguments.Add(argument);
-            }
-        }
-
-        // Create instruction.
-        GenericInstruction instruction = new(fdef.Instruction, arguments.ToArray());
-        instructions.Add(instruction);
+        return metadata;
     }
 
     /// <summary>
@@ -407,49 +251,211 @@ internal static class CodeGenerator
     }
 
     /// <summary>
-    /// Compile metadata.
+    /// Compile a unit's instructions.
     /// </summary>
-    private static Metadata CompileMetadata(FileElement file)
+    private static void CompileNode(NodeUnit unit, FileElement file, List<Instruction> instructions,
+        Dictionary<Unit, string> labels)
     {
-        Metadata metadata = new();
-        if (file == null)
-            return metadata;
+        // Find node definition.
+        NodeElement node = unit.Element;
+        var ndef = file.Find<NodeDefinitionElement>(node.Definition);
+        if (ndef == null)
+            throw MissingDefinitionError(node, node.Definition, file);
 
-        for (int i = 0; i < file.ChildCount; i++)
+        // Compile contents.
+        for (int i = 0; i < node.ChildCount; i++)
         {
-            if (file.GetChild(i) is MetadataElement data)
-                metadata.AddValue(data.ID, data.Value);
+            if (node.GetChild(i) is InspectorElement inspector)
+                CompileInspector(unit, ndef, node, inspector, instructions, labels);
         }
-        return metadata;
+
+        // Ensure a dummy instruction if the node compiled to no instructions.
+        if (instructions.Count == 0)
+            instructions.Add(new DummyInstruction());
     }
 
     /// <summary>
-    /// Find a child element.
+    /// Compile an inspector's instructions.
     /// </summary>
-    private static T FindFirst<T>(Element element)
-        where T : Element
+    private static void CompileInspector(NodeUnit node, Element parentDefinition, Element parent, InspectorElement current,
+        List<Instruction> instructions, Dictionary<Unit, string> labels)
     {
-        for (int i = 0; i < element.ChildCount; i++)
+        // Find inspector definition.
+        var currentDefinition = parentDefinition.Find<InspectorDefinitionElement>(current.Definition);
+        if (currentDefinition == null)
+            throw MissingDefinitionError(current, current.Definition, parentDefinition);
+
+        switch (currentDefinition, current)
         {
-            if (element.GetChild(i) is T child)
-                return child;
+            case (FormDefinitionElement fdef, FormElement form):
+                CompileForm(node, fdef, form, instructions, labels);
+                break;
+            case (OptionDefinitionElement odef, OptionElement option):
+                CompileOption(node, odef, option, instructions, labels);
+                break;
+            case (ChoiceDefinitionElement cdef, ChoiceElement choice):
+                CompileChoice(node, cdef, choice, instructions, labels);
+                break;
+            case (TupleDefinitionElement tdef, TupleElement tuple):
+                CompileTuple(node, tdef, tuple, instructions, labels);
+                break;
+            case (ListDefinitionElement ldef, ListElement list):
+                CompileList(node, ldef, list, instructions, labels);
+                break;
+            default:
+                throw FormatError(current, currentDefinition, "invalid inspector / inspector definition pair.");
         }
-        return null;
     }
 
     /// <summary>
-    /// Find a child element.
+    /// Compile an option.
     /// </summary>
-    private static T Find<T>(Element element, string id)
-        where T : Element
+    private static void CompileOption(NodeUnit node, OptionDefinitionElement definition, OptionElement option,
+        List<Instruction> instructions, Dictionary<Unit, string> labels)
     {
-        for (int i = 0; i < element.ChildCount; i++)
+        InspectorElement child = option.Find<InspectorElement>();
+        if (!option.Enabled && option.ChildCount > 0)
+            throw FormatError(option, $"option is disabled and may not have any children (it has {option.ChildCount}).");
+
+        if (option.Enabled)
         {
-            if (element.GetChild(i) is T child && child.ID == id)
-                return child;
+            if (option.ChildCount == 0)
+                throw FormatError(option, "option is enabled but has no child inspector.");
+            else if (option.ChildCount > 1)
+                throw FormatError(option, $"option is enabled but has too many children ({option.ChildCount}).");
+            CompileInspector(node, definition, option, child, instructions, labels);
         }
-        return null;
     }
+
+    /// <summary>
+    /// Compile a choice.
+    /// </summary>
+    private static void CompileChoice(NodeUnit node, ChoiceDefinitionElement definition, ChoiceElement choice,
+        List<Instruction> instructions, Dictionary<Unit, string> labels)
+    {
+        InspectorElement child = choice.Find<InspectorElement>(choice.Selected);
+        if (child == null)
+            throw FormatError(choice, $"cannot find selected inspector '{choice.Selected}'");
+        CompileInspector(node, definition, choice, child, instructions, labels);
+    }
+
+    /// <summary>
+    /// Compile a tuple.
+    /// </summary>
+    private static void CompileTuple(NodeUnit node, TupleDefinitionElement definition, TupleElement tuple,
+        List<Instruction> instructions, Dictionary<Unit, string> labels)
+    {
+        if (definition.ChildCount != tuple.ChildCount)
+            throw ChildCountError(tuple, definition);
+
+        for (int i = 0; i < tuple.ChildCount; i++)
+        {
+            if (tuple.GetChild(i) is InspectorElement child)
+                CompileInspector(node, definition, tuple, child, instructions, labels);
+        }
+    }
+
+    /// <summary>
+    /// Compile a list.
+    /// </summary>
+    private static void CompileList(NodeUnit node, ListDefinitionElement definition, ListElement list,
+        List<Instruction> instructions, Dictionary<Unit, string> labels)
+    {
+        for (int i = 0; i < list.ChildCount; i++)
+        {
+            if (list.GetChild(i) is InspectorElement child)
+                CompileInspector(node, definition, list, child, instructions, labels);
+        }
+    }
+
+    /// <summary>
+    /// Compile a form.
+    /// </summary>
+    private static void CompileForm(NodeUnit node, FormDefinitionElement definition, FormElement form,
+        List<Instruction> instructions, Dictionary<Unit, string> labels)
+    {
+        if (definition.ChildCount != form.ChildCount)
+            throw ChildCountError(form, definition);
+
+        // Compile arguments.
+        List<InstructionArgument> arguments = new();
+        for (int i = 0; i < form.ChildCount; i++)
+        {
+            CompileArgument(node, definition, form, form.GetChild(i) as ArgumentElement, arguments, labels);
+        }
+
+        // Create instruction.
+        GenericInstruction instruction = new(definition.Instruction, arguments.ToArray());
+        instructions.Add(instruction);
+    }
+
+    /// <summary>
+    /// Compile a form argument.
+    /// </summary>
+    private static void CompileArgument(NodeUnit node, Element parentDefinition, Element parent, ArgumentElement current,
+        List<InstructionArgument> arguments, Dictionary<Unit, string> labels)
+    {
+        // Find inspector definition.
+        var currentDefinition = parentDefinition.Find<ArgumentDefinitionElement>(current.Definition);
+        if (currentDefinition == null)
+            throw MissingDefinitionError(current, current.Definition, parentDefinition);
+
+        // Compile argument.
+        // TODO: arguments are written positionally, rather than resolving index using the instruction definition + parameter id.
+        switch (currentDefinition, current)
+        {
+            case (FieldDefinitionElement fdef, FieldElement field):
+                CompileField(fdef, field, arguments);
+                break;
+            case (PortDefinitionElement pdef, PortElement port):
+                CompilePort(node, pdef, port, arguments, labels);
+                break;
+            default:
+                throw FormatError(current, currentDefinition, "invalid argument / argument definition pair.");
+        }
+    }
+
+    /// <summary>
+    /// Compile a field.
+    /// </summary>
+    private static void CompileField(FieldDefinitionElement definition, FieldElement field, List<InstructionArgument> arguments)
+    {
+        // Get unlocalized value.
+        string unlocalized = field.Value;
+
+        // Find localized values.
+        Dictionary<string, string> localized = new();
+        for (int j = 0; j < field.ChildCount; j++)
+        {
+            if (field.GetChild(j) is LocalizedValueElement loc)
+                localized.Add(loc.Language, loc.Value);
+        }
+
+        // Add argument.
+        InstructionArgument argument = new(unlocalized, localized);
+        arguments.Add(argument);
+    }
+
+    /// <summary>
+    /// Compile a port.
+    /// </summary>
+    private static void CompilePort(NodeUnit node, PortDefinitionElement definition, PortElement port, List<InstructionArgument> arguments,
+        Dictionary<Unit, string> labels)
+    {
+        // Find parameter target unit.
+        uint index = node.OutputData.HideDefaultOutput ? port.Index : (port.Index + 1);
+        Unit to = node.To[index];
+
+        // Get argument value.
+        string value = labels[to];
+
+        // Add argument.
+        InstructionArgument argument = new(value);
+        arguments.Add(argument);
+    }
+
+
+    // Error handling.
 
     /// <summary>
     /// Throw a format error.
@@ -466,8 +472,8 @@ internal static class CodeGenerator
     /// <summary>
     /// Throw a missing definition error.
     /// </summary>
-    private static FormatException MissingDefinitionError(Element at, string definition)
-        => FormatError(at, $"cannot find definition '{definition}'.");
+    private static FormatException MissingDefinitionError(Element at, string definition, Element @in)
+        => FormatError(at, $"cannot find definition '{definition}' in '{@in.ID}'.");
 
     /// <summary>
     /// Throw a child count error.

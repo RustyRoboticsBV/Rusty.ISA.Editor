@@ -30,7 +30,7 @@ Write(elementsFolder, "Element", BaseElementClassGenerator.Generate(schema));
 const string abstractFolder = elementsFolder + "Interfaces/";
 foreach (var @abstract in schema.Abstracts)
 {
-    string code = ElementInterfaceGenerator.Generate(schema, @abstract);
+    string code = AbstractElementGenerator.Generate(schema, @abstract);
     string className = 'I' + Names.ClassName(@abstract.Name);
     Write(abstractFolder, className, code);
 }
@@ -71,7 +71,7 @@ Write(docsFolder, "Binary Programs", BinaryDocsGenerator.Generate(), "md");
 
 // ImHex pattern.
 const string toolsFolder = projPath + "../Tools/";
-Write(toolsFolder, "agbp", ImHexPatternGenerator.Generate(schema), "hexpat");
+Write(toolsFolder, "Binary ActionGraph Program", HexpatGenerator.Generate(schema), "hexpat");
 
 // Write to file method.
 static void Write(string folder, string name, string code, string extension = "cs")

@@ -598,7 +598,7 @@
           "ref_type": "port_definition"
         },
         "index": {
-          "description": "The index of this <this> on its parent node.",
+          "description": "The index of this <this> on its parent node (ignoring the node's default port).",
           "value_type": "uint"
         }
       },

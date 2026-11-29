@@ -1,6 +1,6 @@
 ﻿public sealed class BinaryDocsGenerator : Generator
 {
-    public const string extension = "agpb";
+    public const string extension = Magic.extension;
 
     public static string Generate()
     {

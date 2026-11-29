@@ -1,4 +1,4 @@
-﻿public sealed class ElementInterfaceGenerator : Generator
+﻿public sealed class AbstractElementGenerator : Generator
 {
     public static string Generate(Schema schema, Abstract @abstract)
     {
@@ -14,7 +14,10 @@
             shareds.Line($"// <summary>");
             shareds.Line($"// {shared.Description}");
             shareds.Line($"// </summary>");
-            shareds.Line($"public {Types.Get(shared.ValueType)} {Names.CamelCase(shared.Name)} {{ get; set; }}");
+            if (schema.HasGlobalAttribute(shared))
+                shareds.Line($"public override {Types.Get(shared.ValueType)} {Names.CamelCase(shared.Name)} {{ get; set; }}");
+            else
+                shareds.Line($"public abstract {Types.Get(shared.ValueType)} {Names.CamelCase(shared.Name)} {{ get; set; }}");
         }
 
         // Generate script.
@@ -25,7 +28,7 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 ///  {@abstract.Description}
 /// </summary>
-internal interface I{Names.ClassName(@abstract.Name)}
+internal abstract class {Names.ClassName(@abstract.Name)} : Element
 {{
 {shareds}
 }}";

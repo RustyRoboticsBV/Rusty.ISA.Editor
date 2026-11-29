@@ -408,7 +408,7 @@ It applies to both [XML](<XML Programs.md>) and [binary](<Binary Programs.md>) f
 |-|-|-|-|
 |`0` (`0x00`)|`id`|`string`|The unique identifier of this port.|
 |`1` (`0x01`)|`definition`|`string`|The identifier of the associated port definition.|
-|`2` (`0x02`)|`index`|`uint`|The index of this port on its parent node.|
+|`2` (`0x02`)|`index`|`uint`|The index of this port on its parent node (ignoring the node's default port).|
 ---
 
 ### `memo`

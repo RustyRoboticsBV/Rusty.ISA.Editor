@@ -3,7 +3,7 @@
 /// </summary>
 public static class Magic
 {
-    public static string extension => "agp";
+    public const string extension = "agpb";
 
     public static string version = "1.0";
 

@@ -9,10 +9,10 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 ///  A base class for elements that represent an editor inspector definition.
 /// </summary>
-internal interface IInspectorDefinitionElement
+internal abstract class InspectorDefinitionElement : Element
 {
     // <summary>
     // The unique identifier of this inspector definition.
     // </summary>
-    public string ID { get; set; }
+    public override string ID { get; set; }
 }

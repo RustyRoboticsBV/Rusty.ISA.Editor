@@ -11,7 +11,7 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 /// A definition for an option inspector.
 /// </summary>
-internal sealed class ChoiceDefinitionElement : Element, IInspectorDefinitionElement
+internal sealed class ChoiceDefinitionElement : InspectorDefinitionElement
 {
     /* Public constants. */
     public const int ELEMENT_INDEX = 7;

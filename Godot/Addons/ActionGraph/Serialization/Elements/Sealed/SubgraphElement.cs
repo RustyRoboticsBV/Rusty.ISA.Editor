@@ -11,7 +11,7 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 /// A definition for an option inspector.
 /// </summary>
-internal sealed class SubgraphElement : Element, IProgramUnitElement
+internal sealed class SubgraphElement : ProgramUnitElement
 {
     /* Public constants. */
     public const int ELEMENT_INDEX = 26;
@@ -33,23 +33,23 @@ internal sealed class SubgraphElement : Element, IProgramUnitElement
     /// <summary>
     /// The x-position of this subgraph on the graph.
     /// </summary>
-    public int X { get; set; }
+    public override int X { get; set; }
     /// <summary>
     /// The y-position of this subgraph on the graph.
     /// </summary>
-    public int Y { get; set; }
+    public override int Y { get; set; }
     /// <summary>
     /// The width of this subgraph on the graph.
     /// </summary>
-    public uint Width { get; set; }
+    public override uint Width { get; set; }
     /// <summary>
     /// The height of this subgraph on the graph.
     /// </summary>
-    public uint Height { get; set; }
+    public override uint Height { get; set; }
     /// <summary>
     /// Whether this subgraph's inspector has been folded.
     /// </summary>
-    public bool Folded { get; set; }
+    public override bool Folded { get; set; }
     /// <summary>
     /// The identifier of the parent frame.
     /// </summary>

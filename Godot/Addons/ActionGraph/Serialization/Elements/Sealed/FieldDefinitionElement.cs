@@ -11,7 +11,7 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 /// A definition for an option inspector.
 /// </summary>
-internal sealed class FieldDefinitionElement : Element, IArgumentDefinitionElement
+internal sealed class FieldDefinitionElement : ArgumentDefinitionElement
 {
     /* Public constants. */
     public const int ELEMENT_INDEX = 11;
@@ -29,7 +29,7 @@ internal sealed class FieldDefinitionElement : Element, IArgumentDefinitionEleme
     /// <summary>
     /// The identifier of the associated parameter definition.
     /// </summary>
-    public string Parameter { get; set; } = "";
+    public override string Parameter { get; set; } = "";
     /// <summary>
     /// Whether this parameter can be localized.
     /// </summary>

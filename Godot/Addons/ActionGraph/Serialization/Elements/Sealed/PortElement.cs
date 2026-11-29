@@ -11,7 +11,7 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 /// A definition for an option inspector.
 /// </summary>
-internal sealed class PortElement : Element, IArgumentElement
+internal sealed class PortElement : ArgumentElement
 {
     /* Public constants. */
     public const int ELEMENT_INDEX = 23;
@@ -29,9 +29,9 @@ internal sealed class PortElement : Element, IArgumentElement
     /// <summary>
     /// The identifier of the associated port definition.
     /// </summary>
-    public string Definition { get; set; } = "";
+    public override string Definition { get; set; } = "";
     /// <summary>
-    /// The index of this port on its parent node.
+    /// The index of this port on its parent node (ignoring the node's default port).
     /// </summary>
     public uint Index { get; set; }
     

@@ -29,7 +29,7 @@
             properties.Line("/// <summary>");
             properties.Line($"/// {attribute.Description}");
             properties.Line("/// </summary>");
-            if (schema.HasGlobalAttribute(attribute))
+            if (schema.HasGlobalAttribute(attribute) || (@sealed.Inherits != null && @sealed.Inherits.HasAttribute(attribute)))
                 properties.Line($"public override {type} {property} {{ get; set; }}");
             else
                 properties.Line($"public {type} {property} {{ get; set; }}");
@@ -47,9 +47,9 @@
             set.Indent--;
         }
 
-        string interfaces = "";
+        string @base = "Element";
         if (@sealed.Inherits != null)
-            interfaces = $", I{Names.ClassName(@sealed.Inherits.Name)}";
+            @base = Names.ClassName(@sealed.Inherits.Name);
 
         return $@"{Notice}
 
@@ -60,7 +60,7 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 /// A definition for an option inspector.
 /// </summary>
-internal sealed class {Names.ClassName(@sealed.Name)} : Element{interfaces}
+internal sealed class {Names.ClassName(@sealed.Name)} : {@base}
 {{
     /* Public constants. */
     public const int ELEMENT_INDEX = {@sealed.Index};

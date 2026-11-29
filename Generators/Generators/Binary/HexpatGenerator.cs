@@ -1,4 +1,4 @@
-﻿public sealed class ImHexPatternGenerator : Generator
+﻿public sealed class HexpatGenerator : Generator
 {
     public static string Generate(Schema schema)
     {
@@ -13,10 +13,14 @@
 
             cases.Line($"({index}): {{");
             cases.Indent++;
-            int aindex = 0;
+
+            cases.Line($"std::core::set_display_name(this, \"{@sealed.Name}\");");
+            cases.Line();
+
+            int attrIndex = 0;
             foreach (Attribute attribute in @sealed.Attributes)
             {
-                string color = aindex % 2 == 0 ? main : pastel;
+                string color = attrIndex % 2 == 0 ? main : pastel;
                 switch (attribute.ValueType)
                 {
                     case ValueType.Bool:
@@ -40,7 +44,7 @@
                         cases.Line($"u8 {attribute.Name}_a [[color(\"{color}\")]];");
                         break;
                 }
-                aindex++;
+                attrIndex++;
             }
 
             if (@sealed.Children.Count > 0)
@@ -50,9 +54,6 @@
                 cases.Line("Element children[child_count];");
             }
 
-            cases.Line();
-            cases.Line($"std::core::set_display_name(this, \"{@sealed.Name}\");");
-
             cases.Indent--;
             cases.Line("}");
             index++;
@@ -60,8 +61,8 @@
 
         return @$"{Notice}
 
-#pragma name {Magic.extension.ToUpperInvariant()}
-#pragma description ActionGraph Binary Program
+#pragma name Binary ActionGraph Program
+#pragma description A binary ActionGraph program file.
 #pragma magic [ {Magic.h0} {Magic.h1} {Magic.h2} {Magic.h3} {Magic.h4} {Magic.h5} {Magic.h6} {Magic.h7} ] @ 0x00
 
 import type.leb128;

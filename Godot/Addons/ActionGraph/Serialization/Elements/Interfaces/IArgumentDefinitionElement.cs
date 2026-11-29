@@ -9,14 +9,14 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 ///  A base class for elements that represent an instruction argument definition.
 /// </summary>
-internal interface IArgumentDefinitionElement
+internal abstract class ArgumentDefinitionElement : Element
 {
     // <summary>
     // The unique identifier of this argument definition.
     // </summary>
-    public string ID { get; set; }
+    public override string ID { get; set; }
     // <summary>
     // The identifier of the associated parameter definition.
     // </summary>
-    public string Parameter { get; set; }
+    public abstract string Parameter { get; set; }
 }

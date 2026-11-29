@@ -4,8 +4,8 @@
 // See the Generators/ directory to view the source generation module.        //
 ////////////////////////////////////////////////////////////////////////////////
 
-#pragma name AGP
-#pragma description ActionGraph Binary Program
+#pragma name Binary ActionGraph Program
+#pragma description A binary ActionGraph program file.
 #pragma magic [ DF D8 41 47 0D 0A 1A 0A ] @ 0x00
 
 import type.leb128;
@@ -20,6 +20,8 @@ struct Element {
 
     match (index) {
         (0): {
+            std::core::set_display_name(this, "file");
+            
             uint id_length [[color("333330")]];
             char id_text[id_length] [[color("333330")]];
             uint editor_length [[color("70706E")]];
@@ -33,16 +35,16 @@ struct Element {
             
             uint child_count [[color("282826")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "file");
         }
         (1): {
+            std::core::set_display_name(this, "language_definition");
+            
             uint id_length [[color("ffd400")]];
             char id_text[id_length] [[color("ffd400")]];
-            
-            std::core::set_display_name(this, "language_definition");
         }
         (2): {
+            std::core::set_display_name(this, "metadata");
+            
             uint id_length [[color("814a08")]];
             char id_text[id_length] [[color("814a08")]];
             uint value_length [[color("A68052")]];
@@ -50,10 +52,10 @@ struct Element {
             
             uint child_count [[color("673B06")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "metadata");
         }
         (3): {
+            std::core::set_display_name(this, "instruction_definition");
+            
             uint id_length [[color("4393d1")]];
             char id_text[id_length] [[color("4393d1")]];
             uint execution_handler_length [[color("7BB3DE")]];
@@ -61,61 +63,61 @@ struct Element {
             
             uint child_count [[color("3575A7")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "instruction_definition");
         }
         (4): {
+            std::core::set_display_name(this, "parameter_definition");
+            
             uint id_length [[color("cf7474")]];
             char id_text[id_length] [[color("cf7474")]];
-            
-            std::core::set_display_name(this, "parameter_definition");
         }
         (5): {
+            std::core::set_display_name(this, "node_definition");
+            
             uint id_length [[color("74cf7d")]];
             char id_text[id_length] [[color("74cf7d")]];
             
             uint child_count [[color("5CA564")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "node_definition");
         }
         (6): {
+            std::core::set_display_name(this, "option_definition");
+            
             uint id_length [[color("ba9d95")]];
             char id_text[id_length] [[color("ba9d95")]];
             
             uint child_count [[color("947D77")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "option_definition");
         }
         (7): {
+            std::core::set_display_name(this, "choice_definition");
+            
             uint id_length [[color("b4ba95")]];
             char id_text[id_length] [[color("b4ba95")]];
             
             uint child_count [[color("909477")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "choice_definition");
         }
         (8): {
+            std::core::set_display_name(this, "tuple_definition");
+            
             uint id_length [[color("95baa5")]];
             char id_text[id_length] [[color("95baa5")]];
             
             uint child_count [[color("779484")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "tuple_definition");
         }
         (9): {
+            std::core::set_display_name(this, "list_definition");
+            
             uint id_length [[color("95b0ba")]];
             char id_text[id_length] [[color("95b0ba")]];
             
             uint child_count [[color("778C94")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "list_definition");
         }
         (10): {
+            std::core::set_display_name(this, "form_definition");
+            
             uint id_length [[color("74ede9")]];
             char id_text[id_length] [[color("74ede9")]];
             uint instruction_length [[color("9DF2EF")]];
@@ -123,28 +125,28 @@ struct Element {
             
             uint child_count [[color("5CBDBA")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "form_definition");
         }
         (11): {
+            std::core::set_display_name(this, "field_definition");
+            
             uint id_length [[color("e16397")]];
             char id_text[id_length] [[color("e16397")]];
             uint parameter_length [[color("EA91B6")]];
             char parameter_text[parameter_length] [[color("EA91B6")]];
             bool localizable [[color("e16397")]];
-            
-            std::core::set_display_name(this, "field_definition");
         }
         (12): {
+            std::core::set_display_name(this, "port_definition");
+            
             uint id_length [[color("ae74cf")]];
             char id_text[id_length] [[color("ae74cf")]];
             uint parameter_length [[color("C69DDD")]];
             char parameter_text[parameter_length] [[color("C69DDD")]];
             bool remove_default_port [[color("ae74cf")]];
-            
-            std::core::set_display_name(this, "port_definition");
         }
         (13): {
+            std::core::set_display_name(this, "subgraph_definition");
+            
             uint id_length [[color("333330")]];
             char id_text[id_length] [[color("333330")]];
             uint text_length [[color("70706E")]];
@@ -152,10 +154,10 @@ struct Element {
             
             uint child_count [[color("282826")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "subgraph_definition");
         }
         (14): {
+            std::core::set_display_name(this, "start_point");
+            
             uint id_length [[color("000000")]];
             char id_text[id_length] [[color("000000")]];
             int x [[color("4C4C4C")]];
@@ -163,10 +165,10 @@ struct Element {
             uint width [[color("4C4C4C")]];
             uint height [[color("000000")]];
             bool folded [[color("4C4C4C")]];
-            
-            std::core::set_display_name(this, "start_point");
         }
         (15): {
+            std::core::set_display_name(this, "node");
+            
             uint id_length [[color("67e527")]];
             char id_text[id_length] [[color("67e527")]];
             uint definition_length [[color("94EC67")]];
@@ -181,10 +183,10 @@ struct Element {
             
             uint child_count [[color("52B71F")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "node");
         }
         (16): {
+            std::core::set_display_name(this, "option");
+            
             uint id_length [[color("ba9d95")]];
             char id_text[id_length] [[color("ba9d95")]];
             uint definition_length [[color("CEBAB4")]];
@@ -194,10 +196,10 @@ struct Element {
             
             uint child_count [[color("947D77")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "option");
         }
         (17): {
+            std::core::set_display_name(this, "choice");
+            
             uint id_length [[color("b4ba95")]];
             char id_text[id_length] [[color("b4ba95")]];
             uint definition_length [[color("CACEB4")]];
@@ -208,10 +210,10 @@ struct Element {
             
             uint child_count [[color("909477")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "choice");
         }
         (18): {
+            std::core::set_display_name(this, "tuple");
+            
             uint id_length [[color("95baa5")]];
             char id_text[id_length] [[color("95baa5")]];
             uint definition_length [[color("B4CEC0")]];
@@ -220,10 +222,10 @@ struct Element {
             
             uint child_count [[color("779484")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "tuple");
         }
         (19): {
+            std::core::set_display_name(this, "list");
+            
             uint id_length [[color("95b0ba")]];
             char id_text[id_length] [[color("95b0ba")]];
             uint definition_length [[color("B4C7CE")]];
@@ -232,10 +234,10 @@ struct Element {
             
             uint child_count [[color("778C94")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "list");
         }
         (20): {
+            std::core::set_display_name(this, "form");
+            
             uint id_length [[color("13ace9")]];
             char id_text[id_length] [[color("13ace9")]];
             uint definition_length [[color("59C4EF")]];
@@ -244,10 +246,10 @@ struct Element {
             
             uint child_count [[color("0F89BA")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "form");
         }
         (21): {
+            std::core::set_display_name(this, "field");
+            
             uint id_length [[color("f00000")]];
             char id_text[id_length] [[color("f00000")]];
             uint definition_length [[color("F44C4C")]];
@@ -257,29 +259,29 @@ struct Element {
             
             uint child_count [[color("C00000")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "field");
         }
         (22): {
+            std::core::set_display_name(this, "localized_value");
+            
             uint id_length [[color("d6bc6b")]];
             char id_text[id_length] [[color("d6bc6b")]];
             uint language_length [[color("E2D097")]];
             char language_text[language_length] [[color("E2D097")]];
             uint value_length [[color("d6bc6b")]];
             char value_text[value_length] [[color("d6bc6b")]];
-            
-            std::core::set_display_name(this, "localized_value");
         }
         (23): {
+            std::core::set_display_name(this, "port");
+            
             uint id_length [[color("f07400")]];
             char id_text[id_length] [[color("f07400")]];
             uint definition_length [[color("F49D4C")]];
             char definition_text[definition_length] [[color("F49D4C")]];
             uint index [[color("f07400")]];
-            
-            std::core::set_display_name(this, "port");
         }
         (24): {
+            std::core::set_display_name(this, "memo");
+            
             uint id_length [[color("159102")]];
             char id_text[id_length] [[color("159102")]];
             int x [[color("5BB24D")]];
@@ -295,10 +297,10 @@ struct Element {
             u8 color_g [[color("159102")]];
             u8 color_b [[color("159102")]];
             u8 color_a [[color("159102")]];
-            
-            std::core::set_display_name(this, "memo");
         }
         (25): {
+            std::core::set_display_name(this, "frame");
+            
             uint id_length [[color("8068f6")]];
             char id_text[id_length] [[color("8068f6")]];
             int x [[color("A695F8")]];
@@ -314,10 +316,10 @@ struct Element {
             u8 color_g [[color("8068f6")]];
             u8 color_b [[color("8068f6")]];
             u8 color_a [[color("8068f6")]];
-            
-            std::core::set_display_name(this, "frame");
         }
         (26): {
+            std::core::set_display_name(this, "subgraph");
+            
             uint id_length [[color("000000")]];
             char id_text[id_length] [[color("000000")]];
             uint definition_length [[color("4C4C4C")]];
@@ -329,10 +331,10 @@ struct Element {
             bool folded [[color("000000")]];
             uint parent_frame_length [[color("4C4C4C")]];
             char parent_frame_text[parent_frame_length] [[color("4C4C4C")]];
-            
-            std::core::set_display_name(this, "subgraph");
         }
         (27): {
+            std::core::set_display_name(this, "input");
+            
             uint id_length [[color("000000")]];
             char id_text[id_length] [[color("000000")]];
             int x [[color("4C4C4C")]];
@@ -343,10 +345,10 @@ struct Element {
             uint parent_frame_length [[color("000000")]];
             char parent_frame_text[parent_frame_length] [[color("000000")]];
             uint index [[color("4C4C4C")]];
-            
-            std::core::set_display_name(this, "input");
         }
         (28): {
+            std::core::set_display_name(this, "output");
+            
             uint id_length [[color("000000")]];
             char id_text[id_length] [[color("000000")]];
             int x [[color("4C4C4C")]];
@@ -357,10 +359,10 @@ struct Element {
             uint parent_frame_length [[color("000000")]];
             char parent_frame_text[parent_frame_length] [[color("000000")]];
             uint index [[color("4C4C4C")]];
-            
-            std::core::set_display_name(this, "output");
         }
         (29): {
+            std::core::set_display_name(this, "edge");
+            
             uint id_length [[color("3646f5")]];
             char id_text[id_length] [[color("3646f5")]];
             uint from_length [[color("727DF8")]];
@@ -377,10 +379,10 @@ struct Element {
             
             uint child_count [[color("2B38C4")]];
             Element children[child_count];
-            
-            std::core::set_display_name(this, "edge");
         }
         (30): {
+            std::core::set_display_name(this, "joint");
+            
             uint id_length [[color("b0b6f5")]];
             char id_text[id_length] [[color("b0b6f5")]];
             int x [[color("C7CBF8")]];
@@ -392,8 +394,6 @@ struct Element {
             u8 color_g [[color("C7CBF8")]];
             u8 color_b [[color("C7CBF8")]];
             u8 color_a [[color("C7CBF8")]];
-            
-            std::core::set_display_name(this, "joint");
         }
     }
 };

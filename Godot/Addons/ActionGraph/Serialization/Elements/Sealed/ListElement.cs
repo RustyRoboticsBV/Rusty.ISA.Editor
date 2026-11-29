@@ -11,7 +11,7 @@ namespace Rusty.ActionGraph.Serialization;
 /// <summary>
 /// A definition for an option inspector.
 /// </summary>
-internal sealed class ListElement : Element, IInspectorElement
+internal sealed class ListElement : InspectorElement
 {
     /* Public constants. */
     public const int ELEMENT_INDEX = 19;
@@ -29,11 +29,11 @@ internal sealed class ListElement : Element, IInspectorElement
     /// <summary>
     /// The identifier of the associated list definition.
     /// </summary>
-    public string Definition { get; set; } = "";
+    public override string Definition { get; set; } = "";
     /// <summary>
     /// Whether this list has been folded.
     /// </summary>
-    public bool Folded { get; set; }
+    public override bool Folded { get; set; }
     
     public override bool AllowsChildren => true;
     
