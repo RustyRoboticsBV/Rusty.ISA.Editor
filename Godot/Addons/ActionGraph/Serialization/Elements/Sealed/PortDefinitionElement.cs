@@ -13,13 +13,8 @@ namespace Rusty.ActionGraph.Serialization;
 /// </summary>
 internal sealed class PortDefinitionElement : ArgumentDefinitionElement
 {
-    /* Public constants. */
-    public const int ELEMENT_INDEX = 12;
-    public const string ELEMENT_NAME = "port_definition";
-    
     /* Public properties. */
-    public override int ElementIndex => ELEMENT_INDEX;
-    public override string ElementName => ELEMENT_NAME;
+    public override string ElementName => "port_definition";
     
     public override int AttributeCount => 3;
     /// <summary>
@@ -52,7 +47,7 @@ internal sealed class PortDefinitionElement : ArgumentDefinitionElement
         0 => "id",
         1 => "parameter",
         2 => "remove_default_port",
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override Type TypeOfAttribute(int index) => index switch
@@ -60,7 +55,7 @@ internal sealed class PortDefinitionElement : ArgumentDefinitionElement
         0 => ID.GetType(),
         1 => Parameter.GetType(),
         2 => RemoveDefaultPort.GetType(),
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override object GetAttribute(int index) => index switch
@@ -68,7 +63,7 @@ internal sealed class PortDefinitionElement : ArgumentDefinitionElement
         0 => ID,
         1 => Parameter,
         2 => RemoveDefaultPort,
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override void SetAttribute(int index, object value)
@@ -85,7 +80,7 @@ internal sealed class PortDefinitionElement : ArgumentDefinitionElement
                 RemoveDefaultPort = (bool)value;
                 break;
             default:
-                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.");
+                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.");
         }
     }
     

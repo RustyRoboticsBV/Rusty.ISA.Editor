@@ -4,26 +4,20 @@
     {
         CodeWriter indexOfCases = new();
         indexOfCases.Indent = 2;
-        foreach (Sealed @sealed in schema.Sealeds)
+        for (int i = 0; i < schema.Sealeds.Count; i++)
         {
+            Sealed @sealed = schema.Sealeds[i];
             string name = Names.ClassName(@sealed.Name);
-            indexOfCases.Line($"{name}.ELEMENT_NAME => {name}.ELEMENT_INDEX,");
-        }
-
-        CodeWriter nameOfCases = new();
-        nameOfCases.Indent = 2;
-        foreach (Sealed @sealed in schema.Sealeds)
-        {
-            string name = Names.ClassName(@sealed.Name);
-            nameOfCases.Line($"{name}.ELEMENT_INDEX => {name}.ELEMENT_NAME,");
+            indexOfCases.Line($"\"{@sealed.Name}\" => {i},");
         }
 
         CodeWriter typeOfCases = new();
         typeOfCases.Indent = 2;
-        foreach (Sealed @sealed in schema.Sealeds)
+        for (int i = 0; i < schema.Sealeds.Count; i++)
         {
+            Sealed @sealed = schema.Sealeds[i];
             string name = Names.ClassName(@sealed.Name);
-            typeOfCases.Line($"{name}.ELEMENT_INDEX => typeof({name}),");
+            typeOfCases.Line($"{i} => (Element)Activator.CreateInstance(typeof({name})),");
         }
 
         return @$"{Notice}
@@ -49,29 +43,15 @@ internal static class Elements
 {indexOfCases}
         _ => throw new ArgumentException($""Unknown element '{{name}}'."", nameof(name))
     }};
-
-    /// <summary>
-    /// Get the name of an element, using its index.
-    /// </summary>
-    public static string NameOfElement(int index) => index switch
-    {{
-{nameOfCases}
-        _ => throw new ArgumentException($""Unknown element '{{index}}'."", nameof(index))
-    }};
-
-    /// <summary>
-    /// Get the type of an element, using its index.
-    /// </summary>
-    public static Type TypeOfElement(int index) => index switch
-    {{
-{typeOfCases}
-        _ => throw new ArgumentException($""Unknown element '{{index}}'."", nameof(index))
-    }};
     
     /// <summary>
     /// Instantiate an element of some type, using its index.
     /// </summary>
-    public static Element Instantiate(int index) => (Element)Activator.CreateInstance(TypeOfElement(index));
+    public static Element Instantiate(int index) => index switch
+    {{
+{typeOfCases}
+        _ => throw new ArgumentException($""Unknown element '{{index}}'."", nameof(index))
+    }};
 }}";
     }
 }

@@ -13,13 +13,8 @@ namespace Rusty.ActionGraph.Serialization;
 /// </summary>
 internal sealed class FileElement : Element
 {
-    /* Public constants. */
-    public const int ELEMENT_INDEX = 0;
-    public const string ELEMENT_NAME = "file";
-    
     /* Public properties. */
-    public override int ElementIndex => ELEMENT_INDEX;
-    public override string ElementName => ELEMENT_NAME;
+    public override string ElementName => "file";
     
     public override int AttributeCount => 5;
     /// <summary>
@@ -64,7 +59,7 @@ internal sealed class FileElement : Element
         2 => "schema_version",
         3 => "default_language",
         4 => "checksum",
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override Type TypeOfAttribute(int index) => index switch
@@ -74,7 +69,7 @@ internal sealed class FileElement : Element
         2 => SchemaVersion.GetType(),
         3 => DefaultLanguage.GetType(),
         4 => Checksum.GetType(),
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override object GetAttribute(int index) => index switch
@@ -84,7 +79,7 @@ internal sealed class FileElement : Element
         2 => SchemaVersion,
         3 => DefaultLanguage,
         4 => Checksum,
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override void SetAttribute(int index, object value)
@@ -107,7 +102,7 @@ internal sealed class FileElement : Element
                 Checksum = (string)value;
                 break;
             default:
-                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.");
+                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.");
         }
     }
     

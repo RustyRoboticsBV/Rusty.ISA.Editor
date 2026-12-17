@@ -25,7 +25,7 @@ internal static class Hasher
     /// <summary>
     /// Compute the hashcode of a {fileProse} and its children, and store it in the element.
     /// </summary>
-    public static void StoreHash({fileElement} file, HashAlgorithm hash)
+    public static void StoreHash({fileElement} {fileSnake}, HashAlgorithm hash)
     {{
         // Compute checksum.
         string hashHex = Hash(file, hash);

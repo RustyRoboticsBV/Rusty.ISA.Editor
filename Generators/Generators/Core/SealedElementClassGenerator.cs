@@ -62,13 +62,8 @@ namespace Rusty.ActionGraph.Serialization;
 /// </summary>
 internal sealed class {Names.ClassName(@sealed.Name)} : {@base}
 {{
-    /* Public constants. */
-    public const int ELEMENT_INDEX = {@sealed.Index};
-    public const string ELEMENT_NAME = ""{@sealed.Name}"";
-    
     /* Public properties. */
-    public override int ElementIndex => ELEMENT_INDEX;
-    public override string ElementName => ELEMENT_NAME;
+    public override string ElementName => ""{@sealed.Name}"";
     
     public override int AttributeCount => {@sealed.Attributes.Count};
 {properties}
@@ -86,19 +81,19 @@ internal sealed class {Names.ClassName(@sealed.Name)} : {@base}
     public override string NameOfAttribute(int index) => index switch
     {{
 {nameOf}
-        _ => throw new ArgumentOutOfRangeException($""No attribute corresponds to the index {{index}}."")
+        _ => throw new ArgumentOutOfRangeException($""No attribute corresponds to the index '{{index}}'."")
     }};
     
     public override Type TypeOfAttribute(int index) => index switch
     {{
 {typeOf}
-        _ => throw new ArgumentOutOfRangeException($""No attribute corresponds to the index {{index}}."")
+        _ => throw new ArgumentOutOfRangeException($""No attribute corresponds to the index '{{index}}'."")
     }};
     
     public override object GetAttribute(int index) => index switch
     {{
 {get}
-        _ => throw new ArgumentOutOfRangeException($""No attribute corresponds to the index {{index}}."")
+        _ => throw new ArgumentOutOfRangeException($""No attribute corresponds to the index '{{index}}'."")
     }};
     
     public override void SetAttribute(int index, object value)
@@ -107,7 +102,7 @@ internal sealed class {Names.ClassName(@sealed.Name)} : {@base}
         {{
 {set}
             default:
-                throw new ArgumentOutOfRangeException($""No attribute corresponds to the index {{index}}."");
+                throw new ArgumentOutOfRangeException($""No attribute corresponds to the index '{{index}}'."");
         }}
     }}
     

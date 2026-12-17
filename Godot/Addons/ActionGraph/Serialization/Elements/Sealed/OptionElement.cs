@@ -13,13 +13,8 @@ namespace Rusty.ActionGraph.Serialization;
 /// </summary>
 internal sealed class OptionElement : InspectorElement
 {
-    /* Public constants. */
-    public const int ELEMENT_INDEX = 16;
-    public const string ELEMENT_NAME = "option";
-    
     /* Public properties. */
-    public override int ElementIndex => ELEMENT_INDEX;
-    public override string ElementName => ELEMENT_NAME;
+    public override string ElementName => "option";
     
     public override int AttributeCount => 4;
     /// <summary>
@@ -58,7 +53,7 @@ internal sealed class OptionElement : InspectorElement
         1 => "definition",
         2 => "enabled",
         3 => "folded",
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override Type TypeOfAttribute(int index) => index switch
@@ -67,7 +62,7 @@ internal sealed class OptionElement : InspectorElement
         1 => Definition.GetType(),
         2 => Enabled.GetType(),
         3 => Folded.GetType(),
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override object GetAttribute(int index) => index switch
@@ -76,7 +71,7 @@ internal sealed class OptionElement : InspectorElement
         1 => Definition,
         2 => Enabled,
         3 => Folded,
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override void SetAttribute(int index, object value)
@@ -96,7 +91,7 @@ internal sealed class OptionElement : InspectorElement
                 Folded = (bool)value;
                 break;
             default:
-                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.");
+                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.");
         }
     }
     

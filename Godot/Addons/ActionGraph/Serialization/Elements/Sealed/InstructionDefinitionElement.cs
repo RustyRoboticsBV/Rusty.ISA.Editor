@@ -13,13 +13,8 @@ namespace Rusty.ActionGraph.Serialization;
 /// </summary>
 internal sealed class InstructionDefinitionElement : Element
 {
-    /* Public constants. */
-    public const int ELEMENT_INDEX = 3;
-    public const string ELEMENT_NAME = "instruction_definition";
-    
     /* Public properties. */
-    public override int ElementIndex => ELEMENT_INDEX;
-    public override string ElementName => ELEMENT_NAME;
+    public override string ElementName => "instruction_definition";
     
     public override int AttributeCount => 2;
     /// <summary>
@@ -46,21 +41,21 @@ internal sealed class InstructionDefinitionElement : Element
     {
         0 => "id",
         1 => "execution_handler",
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override Type TypeOfAttribute(int index) => index switch
     {
         0 => ID.GetType(),
         1 => ExecutionHandler.GetType(),
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override object GetAttribute(int index) => index switch
     {
         0 => ID,
         1 => ExecutionHandler,
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override void SetAttribute(int index, object value)
@@ -74,7 +69,7 @@ internal sealed class InstructionDefinitionElement : Element
                 ExecutionHandler = (string)value;
                 break;
             default:
-                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.");
+                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.");
         }
     }
     

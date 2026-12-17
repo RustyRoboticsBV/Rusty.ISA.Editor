@@ -13,13 +13,8 @@ namespace Rusty.ActionGraph.Serialization;
 /// </summary>
 internal sealed class ListElement : InspectorElement
 {
-    /* Public constants. */
-    public const int ELEMENT_INDEX = 19;
-    public const string ELEMENT_NAME = "list";
-    
     /* Public properties. */
-    public override int ElementIndex => ELEMENT_INDEX;
-    public override string ElementName => ELEMENT_NAME;
+    public override string ElementName => "list";
     
     public override int AttributeCount => 3;
     /// <summary>
@@ -52,7 +47,7 @@ internal sealed class ListElement : InspectorElement
         0 => "id",
         1 => "definition",
         2 => "folded",
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override Type TypeOfAttribute(int index) => index switch
@@ -60,7 +55,7 @@ internal sealed class ListElement : InspectorElement
         0 => ID.GetType(),
         1 => Definition.GetType(),
         2 => Folded.GetType(),
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override object GetAttribute(int index) => index switch
@@ -68,7 +63,7 @@ internal sealed class ListElement : InspectorElement
         0 => ID,
         1 => Definition,
         2 => Folded,
-        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.")
+        _ => throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.")
     };
     
     public override void SetAttribute(int index, object value)
@@ -85,7 +80,7 @@ internal sealed class ListElement : InspectorElement
                 Folded = (bool)value;
                 break;
             default:
-                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index {index}.");
+                throw new ArgumentOutOfRangeException($"No attribute corresponds to the index '{index}'.");
         }
     }
     
