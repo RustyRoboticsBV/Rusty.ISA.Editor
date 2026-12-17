@@ -27,11 +27,11 @@ const string elementsFolder = targetFolder + "Elements/";
 Write(elementsFolder, "Element", BaseElementClassGenerator.Generate(schema));
 
 // Generate base classes.
-const string abstractFolder = elementsFolder + "Interfaces/";
+const string abstractFolder = elementsFolder + "Abstract/";
 foreach (var @abstract in schema.Abstracts)
 {
     string code = AbstractElementGenerator.Generate(schema, @abstract);
-    string className = 'I' + Names.ClassName(@abstract.Name);
+    string className = Names.ClassName(@abstract.Name);
     Write(abstractFolder, className, code);
 }
 
@@ -45,10 +45,10 @@ foreach (var element in schema.Sealeds)
 }
 
 // Generate schema class.
-Write(targetFolder, "Elements", SchemaGenerator.Generate(schema));
+Write(elementsFolder, "Elements", SchemaGenerator.Generate(schema));
 
 // Generate hasher class.
-Write(targetFolder, "Hasher", HasherGenerator.Generate(schema));
+Write(elementsFolder, "Hasher", HasherGenerator.Generate(schema));
 
 // Generate printer class.
 Write(elementsFolder, "ElementPrinter", ElementPrinterGenerator.Generate(schema));

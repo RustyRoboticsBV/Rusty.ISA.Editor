@@ -262,11 +262,11 @@ internal static class CodeGenerator
         if (ndef == null)
             throw MissingDefinitionError(node, node.Definition, file);
 
-        // Compile contents.
+        // Compile inspectors.
         for (int i = 0; i < node.ChildCount; i++)
         {
             if (node.GetChild(i) is InspectorElement inspector)
-                CompileInspector(unit, ndef, node, inspector, instructions, labels);
+                CompileInspector(unit, ndef, inspector, instructions, labels);
         }
 
         // Ensure a dummy instruction if the node compiled to no instructions.
@@ -277,7 +277,7 @@ internal static class CodeGenerator
     /// <summary>
     /// Compile an inspector's instructions.
     /// </summary>
-    private static void CompileInspector(NodeUnit node, Element parentDefinition, Element parent, InspectorElement current,
+    private static void CompileInspector(NodeUnit node, Element parentDefinition, InspectorElement current,
         List<Instruction> instructions, Dictionary<Unit, string> labels)
     {
         // Find inspector definition.
@@ -315,7 +315,7 @@ internal static class CodeGenerator
     {
         InspectorElement child = option.Find<InspectorElement>();
         if (!option.Enabled && option.ChildCount > 0)
-            throw FormatError(option, $"option is disabled and may not have any children (it has {option.ChildCount}).");
+            throw FormatError(option, $"option is disabled and is not allowed to have any children (it has {option.ChildCount}).");
 
         if (option.Enabled)
         {
@@ -323,7 +323,7 @@ internal static class CodeGenerator
                 throw FormatError(option, "option is enabled but has no child inspector.");
             else if (option.ChildCount > 1)
                 throw FormatError(option, $"option is enabled but has too many children ({option.ChildCount}).");
-            CompileInspector(node, definition, option, child, instructions, labels);
+            CompileInspector(node, definition, child, instructions, labels);
         }
     }
 
@@ -336,7 +336,7 @@ internal static class CodeGenerator
         InspectorElement child = choice.Find<InspectorElement>(choice.Selected);
         if (child == null)
             throw FormatError(choice, $"cannot find selected inspector '{choice.Selected}'");
-        CompileInspector(node, definition, choice, child, instructions, labels);
+        CompileInspector(node, definition, child, instructions, labels);
     }
 
     /// <summary>
@@ -351,7 +351,7 @@ internal static class CodeGenerator
         for (int i = 0; i < tuple.ChildCount; i++)
         {
             if (tuple.GetChild(i) is InspectorElement child)
-                CompileInspector(node, definition, tuple, child, instructions, labels);
+                CompileInspector(node, definition, child, instructions, labels);
         }
     }
 
@@ -364,7 +364,7 @@ internal static class CodeGenerator
         for (int i = 0; i < list.ChildCount; i++)
         {
             if (list.GetChild(i) is InspectorElement child)
-                CompileInspector(node, definition, list, child, instructions, labels);
+                CompileInspector(node, definition, child, instructions, labels);
         }
     }
 

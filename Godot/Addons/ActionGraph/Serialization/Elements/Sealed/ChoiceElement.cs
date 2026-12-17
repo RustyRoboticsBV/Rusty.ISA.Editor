@@ -105,6 +105,10 @@ internal sealed class ChoiceElement : InspectorElement
         if (Children.Count > 0)
             throw new InvalidOperationException($"Elements of type '{ElementName}' cannot have multiple child elements.");
         
+        if (child.Parent != null)
+            throw new InvalidOperationException($"Cannot add child element '{child.ID}', because it already has a parent!");
+        Reparent(child.Parent, this);
+        
         switch (child)
         {
             case FormElement:

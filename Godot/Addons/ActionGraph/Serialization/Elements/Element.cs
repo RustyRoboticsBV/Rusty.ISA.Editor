@@ -34,6 +34,10 @@ internal abstract class Element
     public abstract string ID { get; set; }
     
     /// <summary>
+    /// The parent of this element.
+    /// </summary>
+    public Element Parent { get; private set; }
+    /// <summary>
     /// Whether or not this element can have child elements.
     /// </summary>
     public abstract bool AllowsChildren { get; }
@@ -118,4 +122,7 @@ internal abstract class Element
         }
         return null;
     }
+    
+    /* Protected methods. */
+    protected static void Reparent(Element child, Element parent) => child.Parent = parent;
 }

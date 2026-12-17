@@ -112,11 +112,11 @@ internal sealed class {Names.ClassName(@sealed.Name)} : {@base}
     }}
     
     public override void AddChild(Element child)
-{AddChild(@sealed)}
+{AddChild(@sealed, schema.GlobalAttributes[0].Name.ToUpperInvariant())}
 }}";
     }
 
-    private static CodeWriter AddChild(Sealed @sealed)
+    private static CodeWriter AddChild(Sealed @sealed, string id)
     {
         CodeWriter w = new();
 
@@ -139,6 +139,13 @@ internal sealed class {Names.ClassName(@sealed.Name)} : {@base}
             w.Indent--;
             w.Line();
         }
+
+        w.Line("if (child.Parent != null)");
+        w.Indent++;
+        w.Line($"throw new InvalidOperationException($\"Cannot add child element '{{child.{id}}}', because it already has a parent!\");");
+        w.Indent--;
+        w.Line("Reparent(child.Parent, this);");
+        w.Line();
 
         w.Line("switch (child)");
         w.Line("{");

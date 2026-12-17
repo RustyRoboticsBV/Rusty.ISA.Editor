@@ -12,24 +12,18 @@ internal sealed partial class MouseLabel : HBoxContainer
 
     /* Private properties. */
     private Label X { get; set; }
-    private Label Comma { get; set; }
     private Label Y { get; set; }
 
     /* Constructors. */
     public MouseLabel()
     {
-        AddThemeConstantOverride("separation", 0);
+        MouseFilter = MouseFilterEnum.Ignore;
+        AddThemeConstantOverride("separation", 4);
 
         X = new();
         X.Name = "X";
         X.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         AddChild(X);
-
-        Comma = new();
-        X.Name = "Comma";
-        Comma.Text = ", ";
-        Comma.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
-        AddChild(Comma);
 
         Y = new();
         Y.Name = "Y";

@@ -68,7 +68,7 @@ public abstract partial class EditorWindow : VBoxContainer
         mouseLabel.AnchorTop = 1;
         mouseLabel.AnchorBottom = 1;
         mouseLabel.Position = new(8, -36);
-        mouseLabel.Size = new(136f, mouseLabel.Size.Y);
+        mouseLabel.Size = new(144f, mouseLabel.Size.Y);
         graphContainer.AddChild(mouseLabel);
 
         Console = new();

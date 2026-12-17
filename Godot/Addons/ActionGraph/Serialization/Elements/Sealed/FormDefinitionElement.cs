@@ -80,6 +80,10 @@ internal sealed class FormDefinitionElement : InspectorDefinitionElement
     
     public override void AddChild(Element child)
     {
+        if (child.Parent != null)
+            throw new InvalidOperationException($"Cannot add child element '{child.ID}', because it already has a parent!");
+        Reparent(child.Parent, this);
+        
         switch (child)
         {
             case FieldDefinitionElement:
