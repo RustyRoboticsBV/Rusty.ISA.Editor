@@ -34,7 +34,7 @@ internal static class XmlParser
                 if (codec is FileElement file)
                     return file;
                 else
-                    throw new InvalidCastException($"XML files must have a <file> root element.");
+                    throw new InvalidCastException("XML files must have a <file> root element.");
             }
         }
         throw new FormatException("Empty XML file!");

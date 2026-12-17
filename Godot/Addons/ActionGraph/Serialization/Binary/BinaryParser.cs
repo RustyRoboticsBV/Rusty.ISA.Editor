@@ -131,13 +131,13 @@ internal static class BinaryParser
         if (reader.BaseStream.Position == reader.BaseStream.Length)
             throw new EndOfStreamException($"Unexpected end of stream while reading boolean.");
 
-        byte val = reader.ReadByte();
-        if (val == 0x00)
+        byte value = reader.ReadByte();
+        if (value == 0x00)
             return false;
-        else if (val == 0x01)
+        else if (value == 0x01)
             return true;
         else
-            throw FormatError(reader, $"Invalid boolean value '{val}'.");
+            throw FormatError(reader, $"Invalid boolean value '{value}'.");
     }
 
     /// <summary>
@@ -166,15 +166,6 @@ internal static class BinaryParser
         while ((@byte & 0x80) != 0);
 
         return result;
-    }
-
-    /// <summary>
-    /// Read an IEEE 754 Binary64 (little-endian) value.
-    /// </summary>
-    private static double ReadDouble(BinaryReader reader)
-    {
-        ulong bits = reader.ReadUInt64();
-        return BitConverter.UInt64BitsToDouble(bits);
     }
 
     /// <summary>
@@ -210,6 +201,15 @@ internal static class BinaryParser
     }
 
     /// <summary>
+    /// Read an IEEE 754 Binary64 (little-endian) value.
+    /// </summary>
+    private static double ReadDouble(BinaryReader reader)
+    {
+        ulong bits = reader.ReadUInt64();
+        return BitConverter.UInt64BitsToDouble(bits);
+    }
+
+    /// <summary>
     /// Read a length-prefixed string value.
     /// </summary>
     private static string ReadString(BinaryReader reader)
@@ -232,6 +232,7 @@ internal static class BinaryParser
     {
         if (4 > reader.BaseStream.Length - reader.BaseStream.Position)
             throw new EndOfStreamException($"Unexpected end of stream while reading RGBA8 color.");
+
         byte r = reader.ReadByte();
         byte g = reader.ReadByte();
         byte b = reader.ReadByte();
@@ -253,5 +254,5 @@ internal static class BinaryParser
     }
     
     private static FormatException FormatError(BinaryReader reader, string message)
-        => new FormatException($"At 0x{reader.BaseStream.Position:X}: {message}");
+        => new($"At 0x{reader.BaseStream.Position:X}: {message}");
 }

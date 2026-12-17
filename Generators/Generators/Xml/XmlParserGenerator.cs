@@ -34,10 +34,10 @@ internal static class XmlParser
             if (node is XmlElement element)
             {{
                 Element codec = ParseXml(element);
-                if (codec is {fileElement} file)
-                    return file;
+                if (codec is {fileElement} {fileSnake})
+                    return {fileSnake};
                 else
-                    throw new InvalidCastException($""XML files must have a <{fileSnake}> root element."");
+                    throw new InvalidCastException(""XML files must have a <{fileSnake}> root element."");
             }}
         }}
         throw new FormatException(""Empty XML file!"");
