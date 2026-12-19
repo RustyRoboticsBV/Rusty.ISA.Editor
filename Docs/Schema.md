@@ -1,3 +1,9 @@
+<!--
+ WARNING:                                                                   
+ This is a generated file. It should not be edited directly.                
+ See the Generators/ directory to view the source generation module.        
+-->
+
 # ActionGraph Program Schema
 
 This schema defines the structure of ActionGraph files, including its supported element types, attributes, and hierarchy.

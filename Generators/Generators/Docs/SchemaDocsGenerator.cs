@@ -59,7 +59,9 @@
             elementTypes.Line("---");
         }
 
-        return @$"# ActionGraph Program Schema
+        return @$"<!--{Notice.Replace("//", "")}-->
+
+# ActionGraph Program Schema
 
 This schema defines the structure of ActionGraph files, including its supported element types, attributes, and hierarchy.
 It applies to both [XML](<XML Programs.md>) and [binary](<Binary Programs.md>) files.

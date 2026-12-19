@@ -1,3 +1,9 @@
+<!--
+ WARNING:                                                                   
+ This is a generated file. It should not be edited directly.                
+ See the Generators/ directory to view the source generation module.        
+-->
+
 # Binary Program Format
 The *Binary ActionGraph Program* file format is one of the supported formats for expressing a graph program. It uses the extension `.agp.bin`.
 Compared to the [XML-based format](<XML Programs.md>), it is much more compact but non-readable. This can make it a more suitable format for large graphs.
