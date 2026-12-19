@@ -5,6 +5,15 @@
         string fileSnake = schema.Sealeds[0].Name;
         string fileElement = Names.ClassName(fileSnake);
 
+        CodeWriter indexOfCases = new();
+        indexOfCases.Indent = 2;
+        for (int i = 0; i < schema.Sealeds.Count; i++)
+        {
+            Sealed @sealed = schema.Sealeds[i];
+            string className = Names.ClassName(@sealed.Name);
+            indexOfCases.Line($"\"{@sealed.Name}\" => {i},");
+        }
+
         return @$"{Notice}
 
 using Godot;
@@ -46,12 +55,21 @@ internal static class BinarySerializer
 
     /* Private methods. */
     /// <summary>
+    /// Get the index of an element, using its name.
+    /// </summary>
+    public static int IndexOfElement(string name) => name switch
+    {{
+{indexOfCases}
+        _ => throw new ArgumentException($""Unknown element '{{name}}'."", nameof(name))
+    }};
+    
+    /// <summary>
     /// Convert this node to binary.
     /// </summary>
     private static void WriteElement(BinaryWriter writer, Element element)
     {{
         // Write tag index.
-        writer.Write((byte)Elements.IndexOfElement(element.ElementName));
+        writer.Write((byte)IndexOfElement(element.ElementName));
 
         // Write attributes.
         for (int i = 0; i < element.AttributeCount; i++)

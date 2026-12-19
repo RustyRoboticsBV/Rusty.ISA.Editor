@@ -2,9 +2,9 @@
 
 public static class Names
 {
-    public static string ClassName(string elementName)
+    public static string ClassName(string snake_case)
     {
-        return $"{CamelCase(elementName)}Element";
+        return $"{CamelCase(snake_case)}Element";
     }
 
     public static string CamelCase(string snake_case)

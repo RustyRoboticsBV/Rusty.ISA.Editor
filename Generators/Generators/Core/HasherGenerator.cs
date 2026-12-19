@@ -17,7 +17,7 @@ using System.Security.Cryptography;
 namespace Rusty.ActionGraph.Serialization;
 
 /// <summary>
-/// A utility for computing the hashcode of a element.
+/// A utility for computing the hashcode of an element.
 /// </summary>
 internal static class Hasher
 {{

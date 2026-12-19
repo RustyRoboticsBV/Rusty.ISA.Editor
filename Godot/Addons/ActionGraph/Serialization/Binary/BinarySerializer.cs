@@ -43,12 +43,51 @@ internal static class BinarySerializer
 
     /* Private methods. */
     /// <summary>
+    /// Get the index of an element, using its name.
+    /// </summary>
+    public static int IndexOfElement(string name) => name switch
+    {
+        "file" => 0,
+        "language_definition" => 1,
+        "metadata" => 2,
+        "instruction_definition" => 3,
+        "parameter_definition" => 4,
+        "node_definition" => 5,
+        "option_definition" => 6,
+        "choice_definition" => 7,
+        "tuple_definition" => 8,
+        "list_definition" => 9,
+        "form_definition" => 10,
+        "field_definition" => 11,
+        "port_definition" => 12,
+        "subgraph_definition" => 13,
+        "start_point" => 14,
+        "node" => 15,
+        "option" => 16,
+        "choice" => 17,
+        "tuple" => 18,
+        "list" => 19,
+        "form" => 20,
+        "field" => 21,
+        "localized_value" => 22,
+        "port" => 23,
+        "memo" => 24,
+        "frame" => 25,
+        "subgraph" => 26,
+        "input" => 27,
+        "output" => 28,
+        "edge" => 29,
+        "joint" => 30,
+        _ => throw new ArgumentException($"Unknown element '{name}'.", nameof(name))
+    };
+    
+    /// <summary>
     /// Convert this node to binary.
     /// </summary>
     private static void WriteElement(BinaryWriter writer, Element element)
     {
         // Write tag index.
-        writer.Write((byte)Elements.IndexOfElement(element.ElementName));
+        writer.Write((byte)IndexOfElement(element.ElementName));
 
         // Write attributes.
         for (int i = 0; i < element.AttributeCount; i++)

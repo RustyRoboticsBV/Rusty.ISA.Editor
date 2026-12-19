@@ -1,3 +1,9 @@
+################################################################################
+## WARNING:                                                                   ##
+## This is a generated file. It should not be edited directly.                ##
+## See the Generators/ directory to view the source generation module.        ##
+################################################################################
+
 @tool
 extends EditorImportPlugin;
 
@@ -29,13 +35,13 @@ func _get_priority() -> float:
 	return 1.0;
 
 func _get_recognized_extensions():
-	return ["agxp", "agbp"];
+	return ["agp.xml", "agp.bin"];
 
 func _get_save_extension():
 	return "res";
 
 func _get_visible_name():
-	return "Instruction Program Importer";
+	return "ActionGraph Program Importer";
 
 func _get_resource_type():
 	return "Resource";

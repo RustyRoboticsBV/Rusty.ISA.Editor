@@ -5,6 +5,16 @@
         string fileSnake = schema.Sealeds[0].Name;
         string fileElement = Names.ClassName(fileSnake);
 
+
+        CodeWriter instantiateCases = new();
+        instantiateCases.Indent = 2;
+        for (int i = 0; i < schema.Sealeds.Count; i++)
+        {
+            Sealed @sealed = schema.Sealeds[i];
+            string className = Names.ClassName(@sealed.Name);
+            instantiateCases.Line($"\"{@sealed.Name}\" => new {className}(),");
+        }
+
         return @$"{Notice}
 
 using Godot;
@@ -46,8 +56,7 @@ internal static class XmlParser
     /* Private methods. */
     private static Element ParseXml(XmlElement xml)
     {{
-        int elementIndex = Elements.IndexOfElement(xml.Name);
-        Element element = Elements.Instantiate(elementIndex);
+        Element element = Instantiate(xml.Name);
         
         foreach (XmlNode child in xml.ChildNodes)
         {{
@@ -58,24 +67,32 @@ internal static class XmlParser
         foreach (XmlAttribute attribute in xml.Attributes)
         {{
             int attributeIndex = element.IndexOfAttribute(attribute.Name);
-            Type type = element.TypeOfAttribute(attributeIndex);
+            Type attributeType = element.TypeOfAttribute(attributeIndex);
             
-            if (type == typeof(bool))
+            if (attributeType == typeof(bool))
                 element.SetAttribute(attributeIndex, bool.Parse(attribute.Value));
-            else if (type == typeof(uint))
+            else if (attributeType == typeof(uint))
                 element.SetAttribute(attributeIndex, uint.Parse(attribute.Value));
-            else if (type == typeof(int))
+            else if (attributeType == typeof(int))
                 element.SetAttribute(attributeIndex, int.Parse(attribute.Value));
-            else if (type == typeof(string))
+            else if (attributeType == typeof(double))
+                element.SetAttribute(attributeIndex, double.Parse(attribute.Value));
+            else if (attributeType == typeof(string))
                 element.SetAttribute(attributeIndex, attribute.Value);
-            else if (type == typeof(Color))
+            else if (attributeType == typeof(Color))
                 element.SetAttribute(attributeIndex, Color.FromHtml(attribute.Value));
             else
-                throw new InvalidOperationException($""Invalid type {{type}}."");
+                throw new InvalidOperationException($""Invalid attribute type '{{attributeType.Name}}'."");
         }}
         
         return element;
     }}
+    
+    private static Element Instantiate(string name) => name switch
+    {{
+{instantiateCases}
+        _ => throw new ArgumentException($""Unknown element '{{name}}'."", nameof(name))
+    }};
 }}";
     }
 }

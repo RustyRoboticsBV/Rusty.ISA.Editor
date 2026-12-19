@@ -1,6 +1,4 @@
-﻿#define RELEASE
-
-using System;
+﻿using System;
 using System.IO;
 
 const string projPath = "../../../";
@@ -11,22 +9,24 @@ string json = File.ReadAllText(schemaPath);
 Schema schema = new(json);
 Console.WriteLine(schema);
 
-// Create directory.
-#if RELEASE
-const string targetFolder = projPath + "../Godot/Addons/ActionGraph/Serialization/";
-#else
-const string targetFolder = projPath + "Generated/";
-#endif
-if (Directory.Exists(targetFolder))
-    Directory.Delete(targetFolder, true);
-Directory.CreateDirectory(targetFolder);
+// Create directories.
+const string addonsFolder = projPath + "../Godot/Addons/ActionGraph/";
 
-const string elementsFolder = targetFolder + "Elements/";
+const string serializationFolder = addonsFolder + "Serialization/";
+CreateFolder(serializationFolder);
 
-// Generate base codec class.
+const string importerFolder = addonsFolder + "Program Importer/";
+CreateFolder(importerFolder);
+
+
+
+// Elements.
+const string elementsFolder = serializationFolder + "Elements/";
+
+// Generate base element class.
 Write(elementsFolder, "Element", BaseElementClassGenerator.Generate(schema));
 
-// Generate base classes.
+// Generate abstract element classes.
 const string abstractFolder = elementsFolder + "Abstract/";
 foreach (var @abstract in schema.Abstracts)
 {
@@ -35,7 +35,7 @@ foreach (var @abstract in schema.Abstracts)
     Write(abstractFolder, className, code);
 }
 
-// Generate sealed classes.
+// Generate sealed element classes.
 const string sealedFolder = elementsFolder + "Sealed/";
 foreach (var element in schema.Sealeds)
 {
@@ -44,24 +44,39 @@ foreach (var element in schema.Sealeds)
     Write(sealedFolder, className, code);
 }
 
-// Generate schema class.
-Write(elementsFolder, "Elements", SchemaGenerator.Generate(schema));
-
 // Generate hasher class.
 Write(elementsFolder, "Hasher", HasherGenerator.Generate(schema));
 
 // Generate printer class.
 Write(elementsFolder, "ElementPrinter", ElementPrinterGenerator.Generate(schema));
 
+
+
+// Serializers & parsers.
+
 // Generate XML parser/serializer.
-const string xmlFolder = targetFolder + "XML/";
+const string xmlFolder = serializationFolder + "XML/";
 Write(xmlFolder, "XmlSerializer", XmlSerializerGenerator.Generate(schema));
 Write(xmlFolder, "XmlParser", XmlParserGenerator.Generate(schema));
 
 // Generate binary parser/serializer.
-const string binaryFolder = targetFolder + "Binary/";
+const string binaryFolder = serializationFolder + "Binary/";
 Write(binaryFolder, "BinarySerializer", BinarySerializerGenerator.Generate(schema));
 Write(binaryFolder, "BinaryParser", BinaryParserGenerator.Generate(schema));
+
+
+
+// Program import plugin.
+
+// Generate importer classes.
+Write(importerFolder, "InstructionProgramImporter", ImporterGenerator.Generate());
+Write(importerFolder, "import_plugin", ImportPluginGenerator.Generate(), "gd");
+Write(importerFolder, "editor_plugin", EditorPluginGenerator.Generate(), "gd");
+Write(importerFolder, "plugin", PluginGenerator.Generate(), "cfg");
+
+
+
+// Docs and tools.
 
 // Documentation.
 const string docsFolder = projPath + "../Docs/";
@@ -72,6 +87,16 @@ Write(docsFolder, "Binary Programs", BinaryDocsGenerator.Generate(), "md");
 // ImHex pattern.
 const string toolsFolder = projPath + "../Tools/";
 Write(toolsFolder, "Binary ActionGraph Program", HexpatGenerator.Generate(schema), "hexpat");
+
+
+
+// Recreate folder method
+static void CreateFolder(string path)
+{
+    if (Directory.Exists(path))
+        Directory.Delete(path, true);
+    Directory.CreateDirectory(path);
+}
 
 // Write to file method.
 static void Write(string folder, string name, string code, string extension = "cs")

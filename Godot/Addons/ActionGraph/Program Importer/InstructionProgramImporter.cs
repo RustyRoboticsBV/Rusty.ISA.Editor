@@ -1,3 +1,9 @@
+////////////////////////////////////////////////////////////////////////////////
+// WARNING:                                                                   //
+// This is a generated file. It should not be edited directly.                //
+// See the Generators/ directory to view the source generation module.        //
+////////////////////////////////////////////////////////////////////////////////
+
 using Godot;
 using System.IO;
 using Rusty.ActionGraph.CodeGen;
@@ -19,9 +25,9 @@ public abstract partial class InstructionProgramImporter : Node
     /// </summary>
     public static InstructionProgram Import(string path)
     {
-        if (path.EndsWith(".agbp"))
+        if (path.EndsWith(".agp.bin"))
             return ImportBinary(FileAccess.GetFileAsBytes(path));
-        else if (path.EndsWith(".agxp"))
+        else if (path.EndsWith(".agp.xml"))
             return ImportXml(FileAccess.GetFileAsString(path));
         else
             throw new FileLoadException($"Invalid file extension for file at: '{path}'.");
@@ -47,12 +53,7 @@ public abstract partial class InstructionProgramImporter : Node
     {
         // Parse the XML as an element.
         FileElement element = XmlParser.Parse(text);
-        // TODO: remove ///
-        var file = File.Create("Test/Test.agbp");
-        file.Write(BinarySerializer.Serialize(element));
-        file.Close();
-        ///////////////////
-
+        
         // Compile the element into a program.
         InstructionProgram program = CodeGenerator.Generate(element);
         return program;

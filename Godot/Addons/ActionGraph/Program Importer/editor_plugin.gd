@@ -1,3 +1,9 @@
+################################################################################
+## WARNING:                                                                   ##
+## This is a generated file. It should not be edited directly.                ##
+## See the Generators/ directory to view the source generation module.        ##
+################################################################################
+
 @tool
 extends EditorPlugin;
 
@@ -10,3 +16,4 @@ func _enter_tree():
 func _exit_tree():
 	remove_import_plugin(import_plugin);
 	import_plugin = null;
+

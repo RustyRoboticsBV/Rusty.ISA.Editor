@@ -43,8 +43,7 @@ internal static class XmlParser
     /* Private methods. */
     private static Element ParseXml(XmlElement xml)
     {
-        int elementIndex = Elements.IndexOfElement(xml.Name);
-        Element element = Elements.Instantiate(elementIndex);
+        Element element = Instantiate(xml.Name);
         
         foreach (XmlNode child in xml.ChildNodes)
         {
@@ -55,22 +54,60 @@ internal static class XmlParser
         foreach (XmlAttribute attribute in xml.Attributes)
         {
             int attributeIndex = element.IndexOfAttribute(attribute.Name);
-            Type type = element.TypeOfAttribute(attributeIndex);
+            Type attributeType = element.TypeOfAttribute(attributeIndex);
             
-            if (type == typeof(bool))
+            if (attributeType == typeof(bool))
                 element.SetAttribute(attributeIndex, bool.Parse(attribute.Value));
-            else if (type == typeof(uint))
+            else if (attributeType == typeof(uint))
                 element.SetAttribute(attributeIndex, uint.Parse(attribute.Value));
-            else if (type == typeof(int))
+            else if (attributeType == typeof(int))
                 element.SetAttribute(attributeIndex, int.Parse(attribute.Value));
-            else if (type == typeof(string))
+            else if (attributeType == typeof(double))
+                element.SetAttribute(attributeIndex, double.Parse(attribute.Value));
+            else if (attributeType == typeof(string))
                 element.SetAttribute(attributeIndex, attribute.Value);
-            else if (type == typeof(Color))
+            else if (attributeType == typeof(Color))
                 element.SetAttribute(attributeIndex, Color.FromHtml(attribute.Value));
             else
-                throw new InvalidOperationException($"Invalid type {type}.");
+                throw new InvalidOperationException($"Invalid attribute type '{attributeType.Name}'.");
         }
         
         return element;
     }
+    
+    private static Element Instantiate(string name) => name switch
+    {
+        "file" => new FileElement(),
+        "language_definition" => new LanguageDefinitionElement(),
+        "metadata" => new MetadataElement(),
+        "instruction_definition" => new InstructionDefinitionElement(),
+        "parameter_definition" => new ParameterDefinitionElement(),
+        "node_definition" => new NodeDefinitionElement(),
+        "option_definition" => new OptionDefinitionElement(),
+        "choice_definition" => new ChoiceDefinitionElement(),
+        "tuple_definition" => new TupleDefinitionElement(),
+        "list_definition" => new ListDefinitionElement(),
+        "form_definition" => new FormDefinitionElement(),
+        "field_definition" => new FieldDefinitionElement(),
+        "port_definition" => new PortDefinitionElement(),
+        "subgraph_definition" => new SubgraphDefinitionElement(),
+        "start_point" => new StartPointElement(),
+        "node" => new NodeElement(),
+        "option" => new OptionElement(),
+        "choice" => new ChoiceElement(),
+        "tuple" => new TupleElement(),
+        "list" => new ListElement(),
+        "form" => new FormElement(),
+        "field" => new FieldElement(),
+        "localized_value" => new LocalizedValueElement(),
+        "port" => new PortElement(),
+        "memo" => new MemoElement(),
+        "frame" => new FrameElement(),
+        "subgraph" => new SubgraphElement(),
+        "input" => new InputElement(),
+        "output" => new OutputElement(),
+        "edge" => new EdgeElement(),
+        "joint" => new JointElement(),
+        _ => throw new ArgumentException($"Unknown element '{name}'.", nameof(name))
+    };
 }

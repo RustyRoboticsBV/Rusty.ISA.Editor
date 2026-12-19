@@ -5,6 +5,15 @@
         string fileSnake = schema.Sealeds[0].Name;
         string fileElement = Names.ClassName(fileSnake);
 
+        CodeWriter instantiateCases = new();
+        instantiateCases.Indent = 2;
+        for (int i = 0; i < schema.Sealeds.Count; i++)
+        {
+            Sealed @sealed = schema.Sealeds[i];
+            string className = Names.ClassName(@sealed.Name);
+            instantiateCases.Line($"{i} => new {className}(),");
+        }
+
         return @$"{Notice}
 
 using Godot;
@@ -22,7 +31,7 @@ internal static class BinaryParser
     /* Constants. */
     private static readonly byte[] MagicBytes = [0x{Magic.h0}, 0x{Magic.h1}, 0x{Magic.h2}, 0x{Magic.h3}, 0x{Magic.h4}, 0x{Magic.h5}, 0x{Magic.h6}, 0x{Magic.h7}];
     private const string Version = ""{Magic.version}"";
-
+    
     /* Public methods. */
     /// <summary>
     /// Parse an entire binary file.
@@ -31,7 +40,7 @@ internal static class BinaryParser
     {{
         return Parse(File.ReadAllBytes(path));
     }}
-
+   
     /// <summary>
     /// Parse an entire binary file.
     /// </summary>
@@ -56,7 +65,7 @@ internal static class BinaryParser
 
         return file;
     }}
-
+    
     /* Private methods. */
     /// <summary>
     /// Read the magic header.
@@ -71,7 +80,7 @@ internal static class BinaryParser
                 throw new FormatException(""Invalid magic header."");
         }}
     }}
-
+    
     /// <summary>
     /// Read the format version.
     /// </summary>
@@ -82,7 +91,7 @@ internal static class BinaryParser
         if (version != Version)
             throw new FormatException($""Unsupported version '{{version}}', expected '{{Version}}'."");
     }}
-
+    
     /// <summary>
     /// Read an element.
     /// </summary>
@@ -90,26 +99,30 @@ internal static class BinaryParser
     {{
         // Instantiate element of correct type.
         int index = reader.ReadByte();
-        if (index >= Elements.ELEMENT_COUNT)
+        if (index >= {schema.Sealeds.Count})
             throw FormatError(reader, $""Invalid element index {{index}}."");
 
-        Element element = Elements.Instantiate(index);
+        Element element = Instantiate(index);
 
         // Read attributes.
         for (int i = 0; i < element.AttributeCount; i++)
         {{
-            if (element.TypeOfAttribute(i) == typeof(bool))
+            Type attributeType = element.TypeOfAttribute(i);
+            
+            if (attributeType == typeof(bool))
                 element.SetAttribute(i, ReadBool(reader));
-            else if (element.TypeOfAttribute(i) == typeof(uint))
+            else if (attributeType == typeof(uint))
                 element.SetAttribute(i, ReadUint(reader));
-            else if (element.TypeOfAttribute(i) == typeof(int))
+            else if (attributeType == typeof(int))
                 element.SetAttribute(i, ReadInt(reader));
-            else if (element.TypeOfAttribute(i) == typeof(double))
+            else if (attributeType == typeof(double))
                 element.SetAttribute(i, ReadDouble(reader));
-            else if (element.TypeOfAttribute(i) == typeof(string))
+            else if (attributeType == typeof(string))
                 element.SetAttribute(i, ReadString(reader));
-            else if (element.TypeOfAttribute(i) == typeof(Color))
+            else if (attributeType == typeof(Color))
                 element.SetAttribute(i, ReadColor(reader));
+            else
+                throw new InvalidOperationException($""Invalid attribute type '{{attributeType.Name}}'."");
         }}
         
         // Read children.
@@ -125,7 +138,16 @@ internal static class BinaryParser
 
         return element;
     }}
-
+    
+    /// <summary>
+    /// Instantiate an element of some type, using its index.
+    /// </summary>
+    public static Element Instantiate(int index) => index switch
+    {{
+{instantiateCases}
+        _ => throw new ArgumentException($""Unknown element '{{index}}'."", nameof(index))
+    }};
+    
     /// <summary>
     /// Read a boolean value.
     /// </summary>
@@ -142,7 +164,7 @@ internal static class BinaryParser
         else
             throw FormatError(reader, $""Invalid boolean value '{{value}}'."");
     }}
-
+    
     /// <summary>
     /// Read an ULEB128 value.
     /// </summary>
@@ -170,7 +192,7 @@ internal static class BinaryParser
 
         return result;
     }}
-
+    
     /// <summary>
     /// Read an SLEB128 value.
     /// </summary>
@@ -202,7 +224,7 @@ internal static class BinaryParser
  
         return result;
     }}
-
+    
     /// <summary>
     /// Read an IEEE 754 Binary64 (little-endian) value.
     /// </summary>
@@ -211,7 +233,7 @@ internal static class BinaryParser
         ulong bits = reader.ReadUInt64();
         return BitConverter.UInt64BitsToDouble(bits);
     }}
-
+    
     /// <summary>
     /// Read a length-prefixed string value.
     /// </summary>
@@ -227,7 +249,7 @@ internal static class BinaryParser
 
         return Encoding.UTF8.GetString(bytes);
     }}
-
+    
     /// <summary>
     /// Read an RGBA8 color value.
     /// </summary>
@@ -242,7 +264,7 @@ internal static class BinaryParser
         byte a = reader.ReadByte();
         return new Color(r, g, b, a);
     }}
-
+    
     /// <summary>
     /// Read a number of bytes.
     /// </summary>

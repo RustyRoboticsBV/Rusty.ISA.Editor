@@ -1,5 +1,5 @@
 # XML Program Format
-The *XML ActionGraph Program* file format is one of the supported formats for expressing a graph program. It uses the extension `.agpx`.
+The *XML ActionGraph Program* file format is one of the supported formats for expressing a graph program. It uses the extension `.agp.xml`.
 Compared to the [binary format](<Binary Programs.md>), it is less compact but human-readable. This makes it more suitable for debugging and version control.
 The format does NOT increase the size of the compiled game compared to the binary format, as both formats are imported into an identical resource.
 Each file describes a single program graph, containing all of its elements, edges, metadata and definitions.

@@ -19,7 +19,7 @@ internal static class BinaryParser
     /* Constants. */
     private static readonly byte[] MagicBytes = [0xDF, 0xD8, 0x41, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
     private const string Version = "1.0";
-
+    
     /* Public methods. */
     /// <summary>
     /// Parse an entire binary file.
@@ -28,7 +28,7 @@ internal static class BinaryParser
     {
         return Parse(File.ReadAllBytes(path));
     }
-
+   
     /// <summary>
     /// Parse an entire binary file.
     /// </summary>
@@ -53,7 +53,7 @@ internal static class BinaryParser
 
         return file;
     }
-
+    
     /* Private methods. */
     /// <summary>
     /// Read the magic header.
@@ -68,7 +68,7 @@ internal static class BinaryParser
                 throw new FormatException("Invalid magic header.");
         }
     }
-
+    
     /// <summary>
     /// Read the format version.
     /// </summary>
@@ -79,7 +79,7 @@ internal static class BinaryParser
         if (version != Version)
             throw new FormatException($"Unsupported version '{version}', expected '{Version}'.");
     }
-
+    
     /// <summary>
     /// Read an element.
     /// </summary>
@@ -87,26 +87,30 @@ internal static class BinaryParser
     {
         // Instantiate element of correct type.
         int index = reader.ReadByte();
-        if (index >= Elements.ELEMENT_COUNT)
+        if (index >= 31)
             throw FormatError(reader, $"Invalid element index {index}.");
 
-        Element element = Elements.Instantiate(index);
+        Element element = Instantiate(index);
 
         // Read attributes.
         for (int i = 0; i < element.AttributeCount; i++)
         {
-            if (element.TypeOfAttribute(i) == typeof(bool))
+            Type attributeType = element.TypeOfAttribute(i);
+            
+            if (attributeType == typeof(bool))
                 element.SetAttribute(i, ReadBool(reader));
-            else if (element.TypeOfAttribute(i) == typeof(uint))
+            else if (attributeType == typeof(uint))
                 element.SetAttribute(i, ReadUint(reader));
-            else if (element.TypeOfAttribute(i) == typeof(int))
+            else if (attributeType == typeof(int))
                 element.SetAttribute(i, ReadInt(reader));
-            else if (element.TypeOfAttribute(i) == typeof(double))
+            else if (attributeType == typeof(double))
                 element.SetAttribute(i, ReadDouble(reader));
-            else if (element.TypeOfAttribute(i) == typeof(string))
+            else if (attributeType == typeof(string))
                 element.SetAttribute(i, ReadString(reader));
-            else if (element.TypeOfAttribute(i) == typeof(Color))
+            else if (attributeType == typeof(Color))
                 element.SetAttribute(i, ReadColor(reader));
+            else
+                throw new InvalidOperationException($"Invalid attribute type '{attributeType.Name}'.");
         }
         
         // Read children.
@@ -122,7 +126,46 @@ internal static class BinaryParser
 
         return element;
     }
-
+    
+    /// <summary>
+    /// Instantiate an element of some type, using its index.
+    /// </summary>
+    public static Element Instantiate(int index) => index switch
+    {
+        0 => new FileElement(),
+        1 => new LanguageDefinitionElement(),
+        2 => new MetadataElement(),
+        3 => new InstructionDefinitionElement(),
+        4 => new ParameterDefinitionElement(),
+        5 => new NodeDefinitionElement(),
+        6 => new OptionDefinitionElement(),
+        7 => new ChoiceDefinitionElement(),
+        8 => new TupleDefinitionElement(),
+        9 => new ListDefinitionElement(),
+        10 => new FormDefinitionElement(),
+        11 => new FieldDefinitionElement(),
+        12 => new PortDefinitionElement(),
+        13 => new SubgraphDefinitionElement(),
+        14 => new StartPointElement(),
+        15 => new NodeElement(),
+        16 => new OptionElement(),
+        17 => new ChoiceElement(),
+        18 => new TupleElement(),
+        19 => new ListElement(),
+        20 => new FormElement(),
+        21 => new FieldElement(),
+        22 => new LocalizedValueElement(),
+        23 => new PortElement(),
+        24 => new MemoElement(),
+        25 => new FrameElement(),
+        26 => new SubgraphElement(),
+        27 => new InputElement(),
+        28 => new OutputElement(),
+        29 => new EdgeElement(),
+        30 => new JointElement(),
+        _ => throw new ArgumentException($"Unknown element '{index}'.", nameof(index))
+    };
+    
     /// <summary>
     /// Read a boolean value.
     /// </summary>
@@ -139,7 +182,7 @@ internal static class BinaryParser
         else
             throw FormatError(reader, $"Invalid boolean value '{value}'.");
     }
-
+    
     /// <summary>
     /// Read an ULEB128 value.
     /// </summary>
@@ -167,7 +210,7 @@ internal static class BinaryParser
 
         return result;
     }
-
+    
     /// <summary>
     /// Read an SLEB128 value.
     /// </summary>
@@ -199,7 +242,7 @@ internal static class BinaryParser
  
         return result;
     }
-
+    
     /// <summary>
     /// Read an IEEE 754 Binary64 (little-endian) value.
     /// </summary>
@@ -208,7 +251,7 @@ internal static class BinaryParser
         ulong bits = reader.ReadUInt64();
         return BitConverter.UInt64BitsToDouble(bits);
     }
-
+    
     /// <summary>
     /// Read a length-prefixed string value.
     /// </summary>
@@ -224,7 +267,7 @@ internal static class BinaryParser
 
         return Encoding.UTF8.GetString(bytes);
     }
-
+    
     /// <summary>
     /// Read an RGBA8 color value.
     /// </summary>
@@ -239,7 +282,7 @@ internal static class BinaryParser
         byte a = reader.ReadByte();
         return new Color(r, g, b, a);
     }
-
+    
     /// <summary>
     /// Read a number of bytes.
     /// </summary>

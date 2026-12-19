@@ -1,12 +1,12 @@
 ﻿public sealed class BinaryDocsGenerator : Generator
 {
-    public const string extension = Magic.extension;
+    public const string extension = "agpb";
 
     public static string Generate()
     {
         return
 @$"# Binary Program Format
-The *Binary ActionGraph Program* file format is one of the supported formats for expressing a graph program. It uses the extension `.{extension}`.
+The *Binary ActionGraph Program* file format is one of the supported formats for expressing a graph program. It uses the extension `.{ImporterGenerator.bin}`.
 Compared to the [XML-based format](<XML Programs.md>), it is much more compact but non-readable. This can make it a more suitable format for large graphs.
 The format does NOT reduce the size of the compiled game compared to the XML-based format, as both formats are imported into an identical resource.
 Each file describes a single program graph, containing all of its elements, edges, metadata and definitions.
