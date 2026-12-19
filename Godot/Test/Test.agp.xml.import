@@ -1,0 +1,14 @@
+[remap]
+
+importer="rusty_robotics_bv.action_graph.program_importer"
+type="Resource"
+uid="uid://cqxoi0nrmjdtb"
+path="res://.godot/imported/Test.agp.xml-d3379156323d9ce243d04ab8be26c7f6.res"
+
+[deps]
+
+source_file="res://Test/Test.agp.xml"
+dest_files=["res://.godot/imported/Test.agp.xml-d3379156323d9ce243d04ab8be26c7f6.res"]
+
+[params]
+

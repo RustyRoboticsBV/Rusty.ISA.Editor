@@ -77,7 +77,7 @@ internal sealed class OutputCountResult
                 {
                     var childDefinition = Find<InspectorDefinitionElement>(idef, child.Definition);
                     if (childDefinition == null)
-                        throw new NullReferenceException($"Cannot find definition '{child.Definition}' in '{ElementPrinter.ToString(definition, true)}'.");
+                        throw new NullReferenceException($"Cannot find definition '{child.Definition}' in '{Printer.ToString(definition, true)}'.");
                     Search(file, childDefinition, child);
                 }
             }
@@ -90,7 +90,7 @@ internal sealed class OutputCountResult
                 {
                     var childDefinition = Find<InspectorDefinitionElement>(ndef, child.Definition);
                     if (childDefinition == null)
-                        throw new NullReferenceException($"Cannot find definition '{child.Definition}' in '{ElementPrinter.ToString(definition, true)}'.");
+                        throw new NullReferenceException($"Cannot find definition '{child.Definition}' in '{Printer.ToString(definition, true)}'.");
                     Search(file, childDefinition, child);
                 }
             }

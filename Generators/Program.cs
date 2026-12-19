@@ -3,7 +3,7 @@ using System.IO;
 
 const string projPath = "../../../";
 
-// Read JSON.
+// Read JSON schema.
 const string schemaPath = projPath + "schema.json";
 string json = File.ReadAllText(schemaPath);
 Schema schema = new(json);
@@ -48,7 +48,7 @@ foreach (var element in schema.Sealeds)
 Write(elementsFolder, "Hasher", HasherGenerator.Generate(schema));
 
 // Generate printer class.
-Write(elementsFolder, "ElementPrinter", ElementPrinterGenerator.Generate(schema));
+Write(elementsFolder, "Printer", PrinterGenerator.Generate(schema));
 
 
 
@@ -69,7 +69,7 @@ Write(binaryFolder, "BinaryParser", BinaryParserGenerator.Generate(schema));
 // Program import plugin.
 
 // Generate importer classes.
-Write(importerFolder, "InstructionProgramImporter", ImporterGenerator.Generate());
+Write(importerFolder, "InstructionProgramImporter", ImporterGenerator.Generate(schema));
 Write(importerFolder, "import_plugin", ImportPluginGenerator.Generate(), "gd");
 Write(importerFolder, "editor_plugin", EditorPluginGenerator.Generate(), "gd");
 Write(importerFolder, "plugin", PluginGenerator.Generate(), "cfg");

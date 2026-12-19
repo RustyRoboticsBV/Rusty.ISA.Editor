@@ -9,9 +9,9 @@ using System.Text;
 namespace Rusty.ActionGraph.Serialization;
 
 /// <summary>
-/// A serializer element.
+/// A serializer element printer.
 /// </summary>
-internal static class ElementPrinter
+internal static class Printer
 {
     /* Public methods. */
     /// <summary>

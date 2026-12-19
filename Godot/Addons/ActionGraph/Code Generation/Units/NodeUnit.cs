@@ -35,7 +35,7 @@ internal sealed class NodeUnit : Unit
     }
 
     /* Public methods. */
-    public override string ToString() => (ElementPrinter.ToString(Element, true) ?? "") + " " + OutputData.ToString();
+    public override string ToString() => (Printer.ToString(Element, true) ?? "") + " " + OutputData.ToString();
 
     /// <summary>
     /// Connect an output port.

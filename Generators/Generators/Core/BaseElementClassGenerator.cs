@@ -62,7 +62,7 @@ internal abstract class Element
     protected List<Element> Children {{ get; }} = new();
     
     /* Public methods. */
-    public sealed override string ToString() => ElementPrinter.ToString(this);
+    public sealed override string ToString() => Printer.ToString(this);
     
     /// <summary>
     /// Get the name of an attribute by its index.

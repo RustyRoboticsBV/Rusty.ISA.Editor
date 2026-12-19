@@ -18,7 +18,7 @@ using XmlParser = Serialization.XmlParser;
 /// An importer for instruction programs. Serves as an entry point for the GDScript-based import plugin.
 /// </summary>
 [GlobalClass]
-public abstract partial class InstructionProgramImporter : Node
+public sealed partial class InstructionProgramImporter : GodotObject
 {
     //// <summary>
     /// Load a file as an InstructionProgram resource.

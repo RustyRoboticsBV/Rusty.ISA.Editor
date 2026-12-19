@@ -1,4 +1,4 @@
-﻿public sealed class ElementPrinterGenerator : Generator
+﻿public sealed class PrinterGenerator : Generator
 {
     public static string Generate(Schema schema)
     {
@@ -12,9 +12,9 @@ using System.Text;
 namespace Rusty.ActionGraph.Serialization;
 
 /// <summary>
-/// A serializer element.
+/// A serializer element printer.
 /// </summary>
-internal static class ElementPrinter
+internal static class Printer
 {{
     /* Public methods. */
     /// <summary>

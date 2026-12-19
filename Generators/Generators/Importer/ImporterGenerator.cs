@@ -3,8 +3,10 @@
     public const string xml = "agp.xml";
     public const string bin = "agp.bin";
 
-    public static string Generate()
+    public static string Generate(Schema schema)
     {
+        string file = Names.ClassName(schema.Sealeds[0].Name);
+
         return @$"{Notice}
 
 using Godot;
@@ -21,7 +23,7 @@ using XmlParser = Serialization.XmlParser;
 /// An importer for instruction programs. Serves as an entry point for the GDScript-based import plugin.
 /// </summary>
 [GlobalClass]
-public abstract partial class InstructionProgramImporter : Node
+public sealed partial class InstructionProgramImporter : GodotObject
 {{
     //// <summary>
     /// Load a file as an InstructionProgram resource.
@@ -42,7 +44,7 @@ public abstract partial class InstructionProgramImporter : Node
     public static InstructionProgram ImportBinary(byte[] bytes)
     {{
         // Parse the byte array as an element.
-        FileElement element = BinaryParser.Parse(bytes);
+        {file} element = BinaryParser.Parse(bytes);
 
         // Compile the element into a program.
         InstructionProgram program = CodeGenerator.Generate(element);
@@ -55,7 +57,7 @@ public abstract partial class InstructionProgramImporter : Node
     public static InstructionProgram ImportXml(string text)
     {{
         // Parse the XML as an element.
-        FileElement element = XmlParser.Parse(text);
+        {file} element = XmlParser.Parse(text);
         
         // Compile the element into a program.
         InstructionProgram program = CodeGenerator.Generate(element);
